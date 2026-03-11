@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA — The Complete Atlas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,700;1,300&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090e1a;
+  --bg2: #0f1729;
+  --bg3: #151f35;
+  --border: #1e2d4a;
+  --border2: #2a3f60;
+  --text: #c8d8f0;
+  --muted: #5a7090;
+  --dim: #3a5070;
+  --cyan: #00d4ff;
+  --green: #00ff88;
+  --yellow: #ffd700;
+  --orange: #ff8c42;
+  --red: #ff4455;
+  --purple: #c084fc;
+  --pink: #f472b6;
+  --white: #e8f0ff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Scanline effect */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events:none; z-index:9999;
+}
+
+/* ── SIDEBAR NAV ── */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 220px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+.sidebar-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.sidebar-logo span { color: var(--muted); font-size: 11px; display:block; letter-spacing:2px; font-family:'IBM Plex Mono',monospace; margin-top:2px; }
+.nav-section {
+  padding: 8px 20px 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 8px;
+}
+.nav-item {
+  display: block;
+  padding: 7px 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-item:hover { color: var(--cyan); border-left-color: var(--cyan); background: rgba(0,212,255,0.05); }
+.nav-item.active { color: var(--cyan); border-left-color: var(--cyan); background: rgba(0,212,255,0.08); }
+
+/* ── MAIN CONTENT ── */
+.main {
+  margin-left: 220px;
+  padding: 0 48px 100px;
+  max-width: 1100px;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 70px 0 50px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; top:-60px; right:-100px;
+  width:500px; height:500px;
+  background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 8vw, 100px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+.hero h1 em { color: var(--cyan); font-style: normal; }
+.hero-sub {
+  margin-top: 20px;
+  font-size: 17px;
+  color: var(--muted);
+  font-style: italic;
+  max-width: 600px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 300;
+}
+
+/* ── SECTION HEADERS ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 0 28px;
+}
+.section-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+}
+.section-title-wrap {}
+.section-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  letter-spacing: 2px;
+  color: var(--white);
+  line-height: 1;
+}
+
+/* ── DS CARD ── */
+.ds-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.ds-card:hover { border-color: var(--border2); }
+
+.ds-card-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ds-card-header:hover { background: rgba(255,255,255,0.02); }
+.ds-card.open .ds-card-header { border-bottom-color: var(--border); background: rgba(0,212,255,0.04); }
+
+.ds-icon {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  flex-shrink: 0;
+}
+.ds-header-text {}
+.ds-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: var(--white);
+  line-height: 1;
+}
+.ds-tagline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.ds-complexity-preview {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 3px 10px;
+  border: 1px solid;
+  border-radius: 0;
+}
+.chip-green { color: var(--green); border-color: rgba(0,255,136,0.3); background: rgba(0,255,136,0.06); }
+.chip-yellow { color: var(--yellow); border-color: rgba(255,215,0,0.3); background: rgba(255,215,0,0.06); }
+.chip-orange { color: var(--orange); border-color: rgba(255,140,66,0.3); background: rgba(255,140,66,0.06); }
+.chip-red { color: var(--red); border-color: rgba(255,68,85,0.3); background: rgba(255,68,85,0.06); }
+.chip-cyan { color: var(--cyan); border-color: rgba(0,212,255,0.3); background: rgba(0,212,255,0.06); }
+.chip-purple { color: var(--purple); border-color: rgba(192,132,252,0.3); background: rgba(192,132,252,0.06); }
+
+.expand-arrow {
+  font-size: 18px;
+  color: var(--dim);
+  transition: transform 0.25s;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.ds-card.open .expand-arrow { transform: rotate(90deg); color: var(--cyan); }
+
+/* ── DS BODY ── */
+.ds-body {
+  display: none;
+  padding: 28px 26px;
+  gap: 28px;
+}
+.ds-card.open .ds-body { display: grid; }
+.ds-body-2col { grid-template-columns: 1fr 1fr; }
+.ds-body-3col { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 800px) {
+  .ds-body-2col, .ds-body-3col { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 0 20px 60px; }
+}
+
+.ds-section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.ds-description {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text);
+  font-weight: 300;
+}
+.ds-description strong { color: var(--yellow); font-weight: 600; }
+.ds-description code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  background: var(--bg3);
+  padding: 1px 6px;
+  color: var(--cyan);
+}
+
+/* ops table */
+.ops-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+.ops-table th {
+  background: var(--bg3);
+  padding: 8px 12px;
+  text-align: left;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border2);
+}
+.ops-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+.ops-table tr:last-child td { border-bottom: none; }
+.ops-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* pros/cons */
+.pro-con-list { list-style: none; }
+.pro-con-list li {
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+}
+.pro-con-list li:last-child { border-bottom: none; }
+.pro { color: var(--green); font-family: 'IBM Plex Mono', monospace; font-size: 14px; flex-shrink:0; }
+.con { color: var(--red); font-family: 'IBM Plex Mono', monospace; font-size: 14px; flex-shrink:0; }
+
+/* use cases */
+.use-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.use-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 5px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+}
+
+/* wow fact */
+.wow-box {
+  background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(0,255,136,0.04));
+  border: 1px solid rgba(0,212,255,0.2);
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+  font-style: italic;
+  margin-top: 16px;
+}
+.wow-box::before { content: '✦  '; color: var(--yellow); font-style: normal; }
+
+/* visual diagram */
+.visual-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+}
+
+/* code block */
+.code-block {
+  background: #070c18;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  padding: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre;
+}
+.kw { color: var(--purple); }
+.fn { color: var(--cyan); }
+.cm { color: var(--dim); font-style: italic; }
+.str { color: var(--green); }
+.num { color: var(--orange); }
+
+/* ── BIG O REFERENCE ── */
+.bigo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.bigo-cell {
+  background: var(--bg2);
+  padding: 16px 18px;
+}
+.bigo-notation {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+.bigo-name {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+.bigo-example {
+  font-size: 13px;
+  color: var(--dim);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* sorting visualizer */
+.sort-viz { background: var(--bg2); border: 1px solid var(--border); padding: 24px; margin-bottom: 24px; }
+.sort-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn:hover { background: var(--cyan); color: var(--bg); }
+.btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-green { color: var(--green); border-color: var(--green); }
+.btn-green:hover { background: var(--green); color: var(--bg); }
+
+.algo-sel {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.algo-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 6px 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.algo-btn:hover { color: var(--text); border-color: var(--dim); }
+.algo-btn.active { background: rgba(0,212,255,0.1); border-color: var(--cyan); color: var(--cyan); }
+
+.bars-wrap {
+  display: flex; align-items: flex-end; gap: 2px;
+  height: 160px; background: var(--bg); padding: 8px 8px 0;
+  border-bottom: 1px solid var(--border2);
+  margin-bottom: 10px;
+}
+.bar { flex:1; border-radius: 1px 1px 0 0; min-width: 3px; transition: height 0.06s, background 0.06s; }
+.bar-default { background: var(--cyan); opacity: 0.6; }
+.bar-cmp { background: var(--red); opacity: 1; }
+.bar-sorted { background: var(--green); opacity: 0.8; }
+.bar-pivot { background: var(--yellow); opacity: 1; }
+
+.sort-stats {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted);
+}
+.sort-stats span strong { color: var(--text); }
+
+.algo-desc {
+  margin-top: 16px; padding: 14px 18px;
+  background: var(--bg3); border-left: 3px solid var(--yellow);
+  font-size: 14px; line-height: 1.65;
+}
+.algo-desc strong { color: var(--yellow); }
+
+/* graph viz */
+.graph-canvas { width: 100%; height: 220px; background: var(--bg3); border: 1px solid var(--border); cursor: pointer; }
+
+/* tree viz */
+.tree-canvas { width: 100%; height: 240px; background: var(--bg3); border: 1px solid var(--border); }
+
+/* complexity table */
+.complexity-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+.complexity-table th {
+  background: var(--bg3);
+  padding: 10px 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  border: 1px solid var(--border);
+}
+.complexity-table td {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  text-align: center;
+  color: var(--text);
+}
+.complexity-table td:first-child { text-align: left; color: var(--white); }
+.complexity-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* tabs */
+.tab-row { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.tab-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  padding: 10px 20px;
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--muted); cursor: pointer; margin-bottom: -1px;
+  transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* divider */
+.divider { height:1px; background: var(--border); margin: 16px 0; }
+
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.ds-card { animation: fadeInUp 0.4s ease both; }
+
+/* ── DP SOLVER ── */
+.dp-tab {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+}
+.dp-tab:hover { color: var(--text); background: rgba(255,255,255,0.02); }
+.dp-tab.active { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+.dp-input-group { display:flex; flex-direction:column; gap:6px; }
+.dp-input-group label { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; }
+.dp-input-group input {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  padding: 8px 12px;
+  width: 200px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.dp-input-group input:focus { border-color: var(--cyan); }
+
+.dp-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  background: var(--bg3);
+  color: var(--dim);
+  transition: all 0.3s;
+  padding: 0 4px;
+  position: relative;
+}
+.dp-cell.filled { color: var(--text); background: rgba(0,212,255,0.07); border-color: var(--border2); }
+.dp-cell.active { color: var(--yellow); background: rgba(255,215,0,0.12); border-color: rgba(255,215,0,0.5); box-shadow: 0 0 12px rgba(255,215,0,0.2); }
+.dp-cell.header { background: var(--bg2); color: var(--muted); font-size:11px; border-color: var(--border); min-width:44px; }
+.dp-cell.optimal { color: var(--green); background: rgba(0,255,136,0.1); border-color: rgba(0,255,136,0.4); }
+
+.dp-table { border-collapse: collapse; }
+.dp-table td { padding: 2px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">DSA ATLAS<span>// complete reference</span></div>
+
+  <div class="nav-section">Big-O</div>
+  <a class="nav-item" href="#bigo">Complexity Guide</a>
+
+  <div class="nav-section">Linear Structures</div>
+  <a class="nav-item" href="#array">Array</a>
+  <a class="nav-item" href="#linked-list">Linked List</a>
+  <a class="nav-item" href="#stack">Stack</a>
+  <a class="nav-item" href="#queue">Queue</a>
+  <a class="nav-item" href="#deque">Deque</a>
+
+  <div class="nav-section">Hash Structures</div>
+  <a class="nav-item" href="#hash-table">Hash Table</a>
+  <a class="nav-item" href="#hash-set">Hash Set</a>
+
+  <div class="nav-section">Trees</div>
+  <a class="nav-item" href="#bst">Binary Search Tree</a>
+  <a class="nav-item" href="#heap">Heap / Priority Queue</a>
+  <a class="nav-item" href="#trie">Trie</a>
+  <a class="nav-item" href="#avl">AVL / Red-Black Tree</a>
+
+  <div class="nav-section">Graphs</div>
+  <a class="nav-item" href="#graph">Graph</a>
+
+  <div class="nav-section">Sorting</div>
+  <a class="nav-item" href="#sorting">Visualizer + All Sorts</a>
+
+  <div class="nav-section">Searching</div>
+  <a class="nav-item" href="#searching">Linear & Binary Search</a>
+
+  <div class="nav-section">Graph Algorithms</div>
+  <a class="nav-item" href="#bfs-dfs">BFS & DFS</a>
+  <a class="nav-item" href="#dijkstra">Dijkstra's</a>
+
+  <div class="nav-section">Techniques</div>
+  <a class="nav-item" href="#dp">Dynamic Programming</a>
+  <a class="nav-item" href="#recursion">Recursion</a>
+  <a class="nav-item" href="#complexity-ref">Complexity Reference</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">// complete field reference — v2.0</div>
+    <h1>DATA STRUCTURES<br><em>&amp;</em> ALGORITHMS</h1>
+    <p class="hero-sub">Every structure. Every algorithm. How they work, why they exist, when to use them — with real-world analogies and interactive visualizers.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════ BIG-O ═══════════════════════════════════ -->
+  <div id="bigo">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title-wrap">
+        <div class="section-tag">// complexity theory</div>
+        <div class="section-title">Big-O Notation</div>
+      </div>
+    </div>
+
+    <p style="color:var(--text);font-size:15px;line-height:1.75;margin-bottom:24px;font-weight:300;">
+      Big-O notation describes <strong style="color:var(--yellow)">how an algorithm's time or space grows as input size n grows</strong>. It's not about exact milliseconds — it's about the <em>shape</em> of growth. If you double the input, does the time stay the same? Double? Quadruple? That's what Big-O tells you.
+    </p>
+
+    <div class="bigo-grid">
+      <div class="bigo-cell"><div class="bigo-notation" style="color:var(--green)">O(1)</div><div class="bigo-name">Constant</div><div class="bigo-example">Array index lookup. Hash table get. Always takes the same time, no matter how big the data.</div></div>
+      <div class="bigo-cell"><div class="bigo-notation" style="color:#4ade80">O(log n)</div><div class="bigo-name">Logarithmic</div><div class="bigo-example">Binary search. Halving the problem each step. 1 billion items → only ~30 steps.</div></div>
+      <div class="bigo-cell"><div class="bigo-notation" style="color:var(--yellow)">O(n)</div><div class="bigo-name">Linear</div><div class="bigo-example">Simple loop over all items. Doubling input doubles the time. Unavoidable for many tasks.</div></div>
+      <div class="bigo-cell"><div class="bigo-notation" style="color:var(--orange)">O(n log n)</div><div class="bigo-name">Linearithmic</div><div class="bigo-example">Merge sort, heap sort. The best you can do for comparison-based sorting.</div></div>
+      <div class="bigo-cell"><div class="bigo-notation" style="color:var(--red)">O(n²)</div><div class="bigo-name">Quadratic</div><div class="bigo-example">Nested loops. Bubble sort. 1000 items → 1,000,000 ops. Gets painful fast.</div></div>
+      <div class="bigo-cell"><div class="bigo-notation" style="color:var(--purple)">O(2ⁿ)</div><div class="bigo-name">Exponential</div><div class="bigo-example">Brute-force subset problems. Each new item doubles the work. Unusable at scale.</div></div>
+    </div>
+
+    <!-- Growth curve SVG -->
+    <div style="background:var(--bg2);border:1px solid var(--border);padding:24px;margin-bottom:8px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:16px;">GROWTH CURVES — AS n INCREASES →</div>
+      <svg viewBox="0 0 700 220" width="100%">
+        <defs>
+          <pattern id="g" width="70" height="44" patternUnits="userSpaceOnUse">
+            <path d="M70 0 L0 0 0 44" fill="none" stroke="rgba(30,45,74,0.8)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="700" height="220" fill="url(#g)"/>
+        <line x1="50" y1="10" x2="50" y2="200" stroke="var(--border2)" stroke-width="1.5"/>
+        <line x1="50" y1="200" x2="690" y2="200" stroke="var(--border2)" stroke-width="1.5"/>
+        <text x="46" y="14" font-size="10" fill="var(--muted)" text-anchor="end" font-family="IBM Plex Mono,monospace">slow</text>
+        <text x="46" y="200" font-size="10" fill="var(--muted)" text-anchor="end" font-family="IBM Plex Mono,monospace">fast</text>
+        <text x="692" y="204" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono,monospace">n→</text>
+        <!-- O(1) -->
+        <line x1="50" y1="185" x2="690" y2="185" stroke="#00ff88" stroke-width="2"/>
+        <text x="695" y="189" font-size="11" fill="#00ff88" font-family="IBM Plex Mono,monospace">O(1)</text>
+        <!-- O(log n) -->
+        <path d="M50,185 Q140,155 230,140 Q400,128 690,120" stroke="#4ade80" stroke-width="2" fill="none"/>
+        <text x="695" y="124" font-size="11" fill="#4ade80" font-family="IBM Plex Mono,monospace">O(log n)</text>
+        <!-- O(n) -->
+        <line x1="50" y1="185" x2="690" y2="40" stroke="var(--yellow)" stroke-width="2"/>
+        <text x="660" y="35" font-size="11" fill="var(--yellow)" font-family="IBM Plex Mono,monospace">O(n)</text>
+        <!-- O(n log n) -->
+        <path d="M50,185 Q200,110 350,65 Q480,35 630,18" stroke="var(--orange)" stroke-width="2" fill="none"/>
+        <text x="635" y="15" font-size="11" fill="var(--orange)" font-family="IBM Plex Mono,monospace">O(n log n)</text>
+        <!-- O(n²) dashed -->
+        <path d="M50,185 Q110,160 160,120 Q240,60 310,18" stroke="var(--red)" stroke-width="2" stroke-dasharray="6,3" fill="none"/>
+        <text x="315" y="16" font-size="11" fill="var(--red)" font-family="IBM Plex Mono,monospace">O(n²)</text>
+        <!-- O(2^n) dotted -->
+        <path d="M50,185 Q80,178 110,155 Q140,118 165,18" stroke="var(--purple)" stroke-width="2" stroke-dasharray="2,4" fill="none"/>
+        <text x="170" y="16" font-size="11" fill="var(--purple)" font-family="IBM Plex Mono,monospace">O(2ⁿ)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ LINEAR STRUCTURES ═══════════════════════════ -->
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-wrap">
+      <div class="section-tag">// memory & sequence</div>
+      <div class="section-title">Linear Structures</div>
+    </div>
+  </div>
+
+  <!-- ARRAY -->
+  <div class="ds-card" id="array">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">▦</div>
+      <div class="ds-header-text">
+        <div class="ds-name">Array</div>
+        <div class="ds-tagline">// contiguous memory — the foundation of everything</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-green">Access O(1)</span>
+          <span class="chip chip-yellow">Search O(n)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">What it is</div>
+        <div class="ds-description">
+          An array is a <strong>fixed-size, contiguous block of memory</strong> where every element sits right next to the next. Because of this layout, the CPU can calculate the <em>exact address</em> of any element in one step: <code>address = base + (index × size)</code>. This is why access is O(1) — no searching, no following pointers.<br><br>
+          <strong>Static arrays</strong> (C, Java primitives) have fixed size set at creation. <strong>Dynamic arrays</strong> (Python lists, JavaScript arrays, C++ vectors) automatically resize by allocating a new, larger block and copying elements — typically doubling in size, giving amortized O(1) appends.
+        </div>
+        <div class="wow-box">Your screen is a 2D array of pixels. Every image, video frame, and matrix multiplication is array arithmetic underneath.</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Operations</div>
+        <table class="ops-table">
+          <tr><th>Operation</th><th>Time</th><th>Notes</th></tr>
+          <tr><td>Access [i]</td><td><span class="chip chip-green">O(1)</span></td><td>Direct address calc</td></tr>
+          <tr><td>Search</td><td><span class="chip chip-yellow">O(n)</span></td><td>Must scan each element</td></tr>
+          <tr><td>Insert (end)</td><td><span class="chip chip-green">O(1)*</span></td><td>Amortized, dynamic array</td></tr>
+          <tr><td>Insert (middle)</td><td><span class="chip chip-yellow">O(n)</span></td><td>Must shift elements right</td></tr>
+          <tr><td>Delete (middle)</td><td><span class="chip chip-yellow">O(n)</span></td><td>Must shift elements left</td></tr>
+          <tr><td>Space</td><td><span class="chip chip-cyan">O(n)</span></td><td>n × element size</td></tr>
+        </table>
+        <div style="margin-top:20px;">
+          <div class="ds-section-label">Visual — Memory Layout</div>
+          <div class="visual-box">
+            <svg viewBox="0 0 420 80" width="100%">
+              <rect x="5" y="5" width="390" height="60" fill="none" stroke="var(--border2)" stroke-width="1"/>
+              <text x="10" y="50" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--dim)">addr:</text>
+              <text x="10" y="65" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--dim)">idx:</text>
+              <!-- cells -->
+              <g id="arrayCells">
+                <rect x="55" y="10" width="55" height="40" fill="rgba(0,212,255,0.1)" stroke="var(--cyan)" stroke-width="1"/>
+                <text x="82" y="26" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--cyan)" font-weight="700">42</text>
+                <text x="82" y="50" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--dim)">0x00</text>
+                <text x="82" y="65" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--muted)">[0]</text>
+
+                <rect x="112" y="10" width="55" height="40" fill="rgba(0,212,255,0.07)" stroke="var(--border2)" stroke-width="1"/>
+                <text x="139" y="26" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--text)">17</text>
+                <text x="139" y="50" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--dim)">0x04</text>
+                <text x="139" y="65" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--muted)">[1]</text>
+
+                <rect x="169" y="10" width="55" height="40" fill="rgba(0,212,255,0.07)" stroke="var(--border2)" stroke-width="1"/>
+                <text x="196" y="26" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--text)">99</text>
+                <text x="196" y="50" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--dim)">0x08</text>
+                <text x="196" y="65" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--muted)">[2]</text>
+
+                <rect x="226" y="10" width="55" height="40" fill="rgba(0,212,255,0.07)" stroke="var(--border2)" stroke-width="1"/>
+                <text x="253" y="26" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--text)">5</text>
+                <text x="253" y="50" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--dim)">0x0C</text>
+                <text x="253" y="65" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--muted)">[3]</text>
+
+                <rect x="283" y="10" width="55" height="40" fill="rgba(0,212,255,0.07)" stroke="var(--border2)" stroke-width="1"/>
+                <text x="310" y="26" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--text)">31</text>
+                <text x="310" y="50" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--dim)">0x10</text>
+                <text x="310" y="65" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--muted)">[4]</text>
+              </g>
+              <text x="350" y="34" font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--muted)">← each slot</text>
+              <text x="350" y="47" font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--muted)">same size</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ds-section-label">Pros &amp; Cons</div>
+        <ul class="pro-con-list">
+          <li><span class="pro">+</span> Fastest possible random access (O(1)) — cache-friendly due to contiguous memory</li>
+          <li><span class="pro">+</span> Simplest structure — minimal overhead per element</li>
+          <li><span class="pro">+</span> Easy to iterate sequentially</li>
+          <li><span class="con">−</span> Inserting/deleting in the middle is slow — requires shifting O(n) elements</li>
+          <li><span class="con">−</span> Static arrays can't grow; dynamic arrays waste memory when over-allocated</li>
+          <li><span class="con">−</span> Must know or estimate size upfront for static variants</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ds-section-label">Real-World Uses</div>
+        <div class="use-grid">
+          <span class="use-tag">Image pixel buffers</span><span class="use-tag">Database rows</span><span class="use-tag">Matrix math</span><span class="use-tag">Hash table backing</span><span class="use-tag">Sorting base</span><span class="use-tag">Lookup tables</span><span class="use-tag">Stack/Queue impl</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKED LIST -->
+  <div class="ds-card" id="linked-list">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">⬡</div>
+      <div class="ds-header-text">
+        <div class="ds-name">Linked List</div>
+        <div class="ds-tagline">// nodes scattered in memory, chained by pointers</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-yellow">Access O(n)</span>
+          <span class="chip chip-green">Insert O(1)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">What it is</div>
+        <div class="ds-description">
+          A linked list is a sequence of <strong>nodes</strong>, each containing data and a <strong>pointer</strong> (reference) to the next node. Unlike arrays, nodes are scattered anywhere in memory — the chain of pointers is what connects them.<br><br>
+          <strong>Singly linked:</strong> each node points to the next only. <strong>Doubly linked:</strong> each node has both <code>next</code> and <code>prev</code> pointers, enabling traversal in both directions and O(1) deletion of any node you already have a reference to. <strong>Circular:</strong> the last node points back to the head.
+        </div>
+        <div class="wow-box">The "Undo" in every app is a linked list of states. Each browser tab's back/forward history is a doubly linked list. The Linux kernel uses linked lists pervasively in its internals.</div>
+        <div style="margin-top:20px;">
+          <div class="ds-section-label">Visual — Singly Linked</div>
+          <div class="visual-box">
+            <svg viewBox="0 0 400 70" width="100%">
+              <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--yellow)"/></marker></defs>
+              <!-- nodes -->
+              <g><rect x="10" y="15" width="65" height="36" rx="2" fill="rgba(0,212,255,0.1)" stroke="var(--cyan)" stroke-width="1.5"/><text x="42" y="38" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" fill="var(--cyan)" font-weight="700">7</text><text x="42" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--muted)">head</text></g>
+              <line x1="75" y1="33" x2="100" y2="33" stroke="var(--yellow)" stroke-width="1.5" marker-end="url(#ar)"/>
+              <g><rect x="100" y="15" width="65" height="36" rx="2" fill="rgba(0,212,255,0.07)" stroke="var(--border2)" stroke-width="1"/><text x="132" y="38" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" fill="var(--text)">14</text></g>
+              <line x1="165" y1="33" x2="190" y2="33" stroke="var(--yellow)" stroke-width="1.5" marker-end="url(#ar)"/>
+              <g><rect x="190" y="15" width="65" height="36" rx="2" fill="rgba(0,212,255,0.07)" stroke="var(--border2)" stroke-width="1"/><text x="222" y="38" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" fill="var(--text)">21</text></g>
+              <line x1="255" y1="33" x2="280" y2="33" stroke="var(--yellow)" stroke-width="1.5" marker-end="url(#ar)"/>
+              <g><rect x="280" y="15" width="65" height="36" rx="2" fill="rgba(0,212,255,0.07)" stroke="var(--border2)" stroke-width="1"/><text x="312" y="38" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" fill="var(--text)">35</text></g>
+              <line x1="345" y1="33" x2="370" y2="33" stroke="var(--yellow)" stroke-width="1.5" marker-end="url(#ar)"/>
+              <g><rect x="368" y="20" width="24" height="26" rx="2" fill="var(--bg3)" stroke="var(--border)" stroke-width="1"/><text x="380" y="37" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="var(--dim)">∅</text></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ds-section-label">Operations</div>
+        <table class="ops-table">
+          <tr><th>Operation</th><th>Singly</th><th>Doubly</th></tr>
+          <tr><td>Access [i]</td><td><span class="chip chip-yellow">O(n)</span></td><td><span class="chip chip-yellow">O(n)</span></td></tr>
+          <tr><td>Search</td><td><span class="chip chip-yellow">O(n)</span></td><td><span class="chip chip-yellow">O(n)</span></td></tr>
+          <tr><td>Insert (head)</td><td><span class="chip chip-green">O(1)</span></td><td><span class="chip chip-green">O(1)</span></td></tr>
+          <tr><td>Insert (tail)</td><td><span class="chip chip-green">O(1)*</span></td><td><span class="chip chip-green">O(1)</span></td></tr>
+          <tr><td>Insert (middle)</td><td><span class="chip chip-yellow">O(n)</span></td><td><span class="chip chip-yellow">O(n)</span></td></tr>
+          <tr><td>Delete (head)</td><td><span class="chip chip-green">O(1)</span></td><td><span class="chip chip-green">O(1)</span></td></tr>
+          <tr><td>Delete (known node)</td><td><span class="chip chip-yellow">O(n)</span></td><td><span class="chip chip-green">O(1)</span></td></tr>
+        </table>
+        <div style="margin-top:20px;">
+          <div class="ds-section-label">Pros &amp; Cons</div>
+          <ul class="pro-con-list">
+            <li><span class="pro">+</span> Dynamic size — grow/shrink freely, no wasted allocation</li>
+            <li><span class="pro">+</span> O(1) insert/delete at head (or any known node for doubly)</li>
+            <li><span class="pro">+</span> Easy to implement queues, stacks, and LRU caches</li>
+            <li><span class="con">−</span> No random access — must traverse from head</li>
+            <li><span class="con">−</span> Extra memory per node (pointer storage)</li>
+            <li><span class="con">−</span> Poor cache performance — nodes scattered in memory</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STACK -->
+  <div class="ds-card" id="stack">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">⬆</div>
+      <div class="ds-header-text">
+        <div class="ds-name">Stack</div>
+        <div class="ds-tagline">// LIFO — last in, first out</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-green">Push O(1)</span>
+          <span class="chip chip-green">Pop O(1)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">What it is</div>
+        <div class="ds-description">
+          A stack enforces strict <strong>LIFO (Last In, First Out)</strong> access. You can only add (<code>push</code>) or remove (<code>pop</code>) from the <strong>top</strong>. Think of a stack of plates — you always take from the top.<br><br>
+          Internally implemented as either a dynamic array or a linked list. All three core operations — push, pop, peek — run in <strong>O(1)</strong> because they only touch the top element.
+        </div>
+        <div class="wow-box">Every function call you make pushes a "stack frame" onto the CPU call stack. When it returns, it pops. Stack overflow literally means you filled up this structure. Recursion depth is bounded by stack size.</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Operations</div>
+        <table class="ops-table">
+          <tr><th>Operation</th><th>Time</th><th>Description</th></tr>
+          <tr><td>push(x)</td><td><span class="chip chip-green">O(1)</span></td><td>Add element to top</td></tr>
+          <tr><td>pop()</td><td><span class="chip chip-green">O(1)</span></td><td>Remove & return top</td></tr>
+          <tr><td>peek()</td><td><span class="chip chip-green">O(1)</span></td><td>Read top without removing</td></tr>
+          <tr><td>isEmpty()</td><td><span class="chip chip-green">O(1)</span></td><td>Check if empty</td></tr>
+          <tr><td>Search</td><td><span class="chip chip-yellow">O(n)</span></td><td>Must pop to find</td></tr>
+        </table>
+        <div style="margin-top:20px;">
+          <div class="ds-section-label">Real-World Uses</div>
+          <div class="use-grid">
+            <span class="use-tag">Call stack / recursion</span><span class="use-tag">Undo/redo</span><span class="use-tag">Browser history</span><span class="use-tag">Expression parsing</span><span class="use-tag">Balanced brackets check</span><span class="use-tag">DFS traversal</span><span class="use-tag">Backtracking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUEUE -->
+  <div class="ds-card" id="queue">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">⇒</div>
+      <div class="ds-header-text">
+        <div class="ds-name">Queue</div>
+        <div class="ds-tagline">// FIFO — first in, first out</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-green">Enqueue O(1)</span>
+          <span class="chip chip-green">Dequeue O(1)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">What it is</div>
+        <div class="ds-description">
+          A queue enforces <strong>FIFO (First In, First Out)</strong>. Elements enter at the <strong>rear</strong> (enqueue) and leave from the <strong>front</strong> (dequeue). Like a line at a shop — whoever arrived first gets served first.<br><br>
+          <strong>Circular queue:</strong> wraps the array indices to avoid wasting space. <strong>Priority queue:</strong> dequeues by priority instead of arrival order (backed by a heap). <strong>Deque (double-ended queue):</strong> allows insertion/deletion at both ends.
+        </div>
+        <div class="wow-box">Every print job, HTTP request, message in Kafka, and CPU task waits in a queue. The entire internet is a series of queues — packets queue in routers across every hop.</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Operations</div>
+        <table class="ops-table">
+          <tr><th>Operation</th><th>Time</th><th>Description</th></tr>
+          <tr><td>enqueue(x)</td><td><span class="chip chip-green">O(1)</span></td><td>Add to rear</td></tr>
+          <tr><td>dequeue()</td><td><span class="chip chip-green">O(1)</span></td><td>Remove from front</td></tr>
+          <tr><td>peek()</td><td><span class="chip chip-green">O(1)</span></td><td>View front element</td></tr>
+          <tr><td>isEmpty()</td><td><span class="chip chip-green">O(1)</span></td><td></td></tr>
+          <tr><td>Search</td><td><span class="chip chip-yellow">O(n)</span></td><td>Must scan all</td></tr>
+        </table>
+        <div style="margin-top:20px;">
+          <div class="ds-section-label">Real-World Uses</div>
+          <div class="use-grid">
+            <span class="use-tag">OS process scheduling</span><span class="use-tag">Print spooler</span><span class="use-tag">Message brokers</span><span class="use-tag">BFS traversal</span><span class="use-tag">Rate limiting</span><span class="use-tag">Network buffers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ HASH STRUCTURES ═══════════════════════════ -->
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-wrap">
+      <div class="section-tag">// O(1) magic</div>
+      <div class="section-title">Hash Structures</div>
+    </div>
+  </div>
+
+  <!-- HASH TABLE -->
+  <div class="ds-card" id="hash-table">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">#</div>
+      <div class="ds-header-text">
+        <div class="ds-name">Hash Table</div>
+        <div class="ds-tagline">// key→value lookup in near-constant time</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-green">Avg O(1)</span>
+          <span class="chip chip-red">Worst O(n)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">How it works</div>
+        <div class="ds-description">
+          A hash table stores key-value pairs. A <strong>hash function</strong> converts any key into an integer index into a backing array. To look up <code>"apple"</code>: compute <code>hash("apple") % table_size</code> → get the bucket index → return the value. Nearly instant.<br><br>
+          <strong>Collision handling:</strong> Two keys can hash to the same bucket. Solutions: <strong>Chaining</strong> (each bucket holds a linked list of entries — Python's approach) or <strong>Open addressing</strong> (probe for the next empty slot — used in many C++ implementations).<br><br>
+          <strong>Load factor</strong> = items / buckets. When it exceeds ~0.7, the table resizes (rehashes everything) to keep average O(1).
+        </div>
+        <div class="wow-box">Python dicts, JavaScript objects, Java HashMaps, Redis, memcached, and most database indexes are all hash tables. They are the single most used data structure in production software.</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Operations</div>
+        <table class="ops-table">
+          <tr><th>Operation</th><th>Average</th><th>Worst</th></tr>
+          <tr><td>get(key)</td><td><span class="chip chip-green">O(1)</span></td><td><span class="chip chip-red">O(n)</span></td></tr>
+          <tr><td>put(key, val)</td><td><span class="chip chip-green">O(1)</span></td><td><span class="chip chip-red">O(n)</span></td></tr>
+          <tr><td>delete(key)</td><td><span class="chip chip-green">O(1)</span></td><td><span class="chip chip-red">O(n)</span></td></tr>
+          <tr><td>contains(key)</td><td><span class="chip chip-green">O(1)</span></td><td><span class="chip chip-red">O(n)</span></td></tr>
+        </table>
+        <div style="margin-top:14px;font-size:13px;color:var(--muted);font-style:italic;">Worst case occurs when all keys hash to the same bucket (e.g. a bad hash function or adversarial input)</div>
+        <div style="margin-top:20px;">
+          <div class="ds-section-label">Pros &amp; Cons</div>
+          <ul class="pro-con-list">
+            <li><span class="pro">+</span> O(1) average for all core ops — unmatched lookup speed</li>
+            <li><span class="pro">+</span> Flexible keys — strings, numbers, tuples</li>
+            <li><span class="con">−</span> No ordering — iteration order not guaranteed</li>
+            <li><span class="con">−</span> High memory usage — needs extra space to maintain load factor</li>
+            <li><span class="con">−</span> Hash collisions degrade performance; bad hash functions are catastrophic</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ TREES ═══════════════════════════════ -->
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-wrap">
+      <div class="section-tag">// hierarchical structures</div>
+      <div class="section-title">Trees</div>
+    </div>
+  </div>
+
+  <!-- BST -->
+  <div class="ds-card" id="bst">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">🌳</div>
+      <div class="ds-header-text">
+        <div class="ds-name">Binary Search Tree</div>
+        <div class="ds-tagline">// ordered tree — left &lt; root &lt; right</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-cyan">Avg O(log n)</span>
+          <span class="chip chip-red">Worst O(n)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">What it is</div>
+        <div class="ds-description">
+          A BST is a binary tree with one invariant: <strong>every left child is smaller than its parent, every right child is larger</strong>. This ordering lets you search by halving the tree at each step — like binary search, but on a dynamic structure that supports insertions and deletions.<br><br>
+          <strong>In-order traversal</strong> (left → root → right) of a BST always yields sorted output. This makes BSTs natural for sorted dictionaries.<br><br>
+          The catch: a BST can become a <strong>degenerate tree</strong> (essentially a linked list) if elements are inserted in sorted order, degrading all operations to O(n). This is why <strong>self-balancing trees</strong> (AVL, Red-Black) exist.
+        </div>
+        <div class="wow-box">Searching a balanced BST of 1 billion elements takes at most 30 comparisons. That's O(log₂ 1,000,000,000) ≈ 30. This is why binary search is one of the most powerful ideas in CS.</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Operations</div>
+        <table class="ops-table">
+          <tr><th>Operation</th><th>Average</th><th>Worst</th></tr>
+          <tr><td>Search</td><td><span class="chip chip-cyan">O(log n)</span></td><td><span class="chip chip-red">O(n)</span></td></tr>
+          <tr><td>Insert</td><td><span class="chip chip-cyan">O(log n)</span></td><td><span class="chip chip-red">O(n)</span></td></tr>
+          <tr><td>Delete</td><td><span class="chip chip-cyan">O(log n)</span></td><td><span class="chip chip-red">O(n)</span></td></tr>
+          <tr><td>Min / Max</td><td><span class="chip chip-cyan">O(log n)</span></td><td><span class="chip chip-red">O(n)</span></td></tr>
+          <tr><td>In-order traversal</td><td colspan="2"><span class="chip chip-yellow">O(n)</span></td></tr>
+        </table>
+        <div style="margin-top:20px;">
+          <div class="ds-section-label">Visual — BST with values 50, 25, 75, 12, 35, 60, 90</div>
+          <div class="visual-box" style="min-height:200px;">
+            <svg viewBox="0 0 300 200" width="100%">
+              <defs><marker id="ta" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--border2)"/></marker></defs>
+              <!-- edges -->
+              <line x1="150" y1="32" x2="88" y2="72" stroke="var(--border2)" stroke-width="1.5"/>
+              <line x1="150" y1="32" x2="212" y2="72" stroke="var(--border2)" stroke-width="1.5"/>
+              <line x1="88" y1="92" x2="55" y2="132" stroke="var(--border2)" stroke-width="1.5"/>
+              <line x1="88" y1="92" x2="121" y2="132" stroke="var(--border2)" stroke-width="1.5"/>
+              <line x1="212" y1="92" x2="179" y2="132" stroke="var(--border2)" stroke-width="1.5"/>
+              <line x1="212" y1="92" x2="245" y2="132" stroke="var(--border2)" stroke-width="1.5"/>
+              <!-- nodes -->
+              <circle cx="150" cy="22" r="20" fill="var(--bg)" stroke="var(--cyan)" stroke-width="2"/><text x="150" y="27" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--cyan)">50</text>
+              <circle cx="88" cy="82" r="18" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.5"/><text x="88" y="87" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--text)">25</text>
+              <circle cx="212" cy="82" r="18" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.5"/><text x="212" y="87" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--text)">75</text>
+              <circle cx="55" cy="142" r="16" fill="var(--bg)" stroke="var(--border)" stroke-width="1"/><text x="55" y="147" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--muted)">12</text>
+              <circle cx="121" cy="142" r="16" fill="var(--bg)" stroke="var(--border)" stroke-width="1"/><text x="121" y="147" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--muted)">35</text>
+              <circle cx="179" cy="142" r="16" fill="var(--bg)" stroke="var(--border)" stroke-width="1"/><text x="179" y="147" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--muted)">60</text>
+              <circle cx="245" cy="142" r="16" fill="var(--bg)" stroke="var(--border)" stroke-width="1"/><text x="245" y="147" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--muted)">90</text>
+              <text x="150" y="192" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--dim)">left &lt; parent &lt; right at every node</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEAP -->
+  <div class="ds-card" id="heap">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">△</div>
+      <div class="ds-header-text">
+        <div class="ds-name">Heap / Priority Queue</div>
+        <div class="ds-tagline">// always get the min or max in O(1)</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-green">Peek O(1)</span>
+          <span class="chip chip-cyan">Insert O(log n)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">What it is</div>
+        <div class="ds-description">
+          A heap is a <strong>complete binary tree</strong> satisfying the <strong>heap property</strong>: in a max-heap, every parent ≥ its children; in a min-heap, every parent ≤ its children. The root always holds the extreme value (max or min), accessible in O(1).<br><br>
+          Heaps are stored as arrays — for node at index <code>i</code>: left child at <code>2i+1</code>, right at <code>2i+2</code>, parent at <code>floor((i-1)/2)</code>. No pointers needed!<br><br>
+          <strong>Heapify up</strong> (after insert): swap with parent until heap property holds. <strong>Heapify down</strong> (after extract): swap with larger/smaller child until settled. Both are O(log n).
+        </div>
+        <div class="wow-box">Dijkstra's shortest-path algorithm, A* pathfinding, and OS process schedulers all run on priority queues backed by heaps. Python's heapq and Java's PriorityQueue are both binary heaps.</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Operations</div>
+        <table class="ops-table">
+          <tr><th>Operation</th><th>Time</th></tr>
+          <tr><td>peek() — get min/max</td><td><span class="chip chip-green">O(1)</span></td></tr>
+          <tr><td>insert(x)</td><td><span class="chip chip-cyan">O(log n)</span></td></tr>
+          <tr><td>extractMin/Max()</td><td><span class="chip chip-cyan">O(log n)</span></td></tr>
+          <tr><td>buildHeap from array</td><td><span class="chip chip-yellow">O(n)</span></td></tr>
+          <tr><td>heapSort</td><td><span class="chip chip-orange">O(n log n)</span></td></tr>
+        </table>
+        <div style="margin-top:20px;">
+          <div class="ds-section-label">Real-World Uses</div>
+          <div class="use-grid">
+            <span class="use-tag">Priority queues</span><span class="use-tag">Dijkstra's algorithm</span><span class="use-tag">A* pathfinding</span><span class="use-tag">Heap sort</span><span class="use-tag">Median finding</span><span class="use-tag">Task scheduling</span><span class="use-tag">Event simulation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRIE -->
+  <div class="ds-card" id="trie">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">T</div>
+      <div class="ds-header-text">
+        <div class="ds-name">Trie (Prefix Tree)</div>
+        <div class="ds-tagline">// string lookups in O(length) — not O(n words)</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-green">Search O(m)</span>
+          <span class="chip chip-green">Insert O(m)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">What it is</div>
+        <div class="ds-description">
+          A trie (from re<em>trie</em>val) stores strings as paths through a tree. Each node represents one character. Words that share a prefix share the same path from the root. To look up "apple": follow 'a' → 'p' → 'p' → 'l' → 'e'.<br><br>
+          Search time is <strong>O(m) where m = length of the string</strong> — completely independent of how many words are stored. A trie with 1 million words searches just as fast as one with 10 words, for the same query length.<br><br>
+          Each node stores a map of children (character → child node) and a boolean <code>isEndOfWord</code>.
+        </div>
+        <div class="wow-box">Every autocomplete you've ever used — Google Search, VS Code IntelliSense, phone keyboard suggestions — is powered by a trie or a compressed variant (Patricia/Radix tree). So is spell checking and IP routing tables.</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Operations</div>
+        <table class="ops-table">
+          <tr><th>Operation</th><th>Time</th><th>Note</th></tr>
+          <tr><td>insert(word)</td><td><span class="chip chip-green">O(m)</span></td><td>m = word length</td></tr>
+          <tr><td>search(word)</td><td><span class="chip chip-green">O(m)</span></td><td>Exact match</td></tr>
+          <tr><td>startsWith(prefix)</td><td><span class="chip chip-green">O(p)</span></td><td>p = prefix length</td></tr>
+          <tr><td>delete(word)</td><td><span class="chip chip-green">O(m)</span></td><td></td></tr>
+          <tr><td>Space</td><td><span class="chip chip-red">O(n×m)</span></td><td>High memory usage</td></tr>
+        </table>
+        <div style="margin-top:20px;">
+          <div class="ds-section-label">Real-World Uses</div>
+          <div class="use-grid">
+            <span class="use-tag">Autocomplete</span><span class="use-tag">Spell checker</span><span class="use-tag">IP routing</span><span class="use-tag">Dictionary apps</span><span class="use-tag">Word games</span><span class="use-tag">Search engines</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVL -->
+  <div class="ds-card" id="avl">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">⚖</div>
+      <div class="ds-header-text">
+        <div class="ds-name">AVL &amp; Red-Black Tree</div>
+        <div class="ds-tagline">// self-balancing BSTs — O(log n) guaranteed</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-cyan">All ops O(log n)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">Why they exist</div>
+        <div class="ds-description">
+          A plain BST degrades to O(n) when elements are inserted in sorted order (it becomes a straight line). Self-balancing trees automatically perform <strong>rotations</strong> after insertions/deletions to keep the tree's height at O(log n).<br><br>
+          <strong>AVL Tree:</strong> strictly balanced — the height of left and right subtrees of every node differ by at most 1. Faster lookups, more rotations on writes. Used where reads dominate.<br><br>
+          <strong>Red-Black Tree:</strong> nodes are colored red or black with rules ensuring no path is more than twice as long as any other. Fewer rotations on writes but slightly slower reads. Used in Java's TreeMap, C++ std::map, and Linux's scheduler.
+        </div>
+        <div class="wow-box">The Linux kernel's completely fair scheduler uses a red-black tree to track processes. Java TreeMap and TreeSet, C++ std::map — all red-black trees running operations in guaranteed O(log n).</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Operations (both)</div>
+        <table class="ops-table">
+          <tr><th>Operation</th><th>Time — Guaranteed</th></tr>
+          <tr><td>Search</td><td><span class="chip chip-cyan">O(log n)</span></td></tr>
+          <tr><td>Insert</td><td><span class="chip chip-cyan">O(log n)</span></td></tr>
+          <tr><td>Delete</td><td><span class="chip chip-cyan">O(log n)</span></td></tr>
+          <tr><td>Min / Max</td><td><span class="chip chip-cyan">O(log n)</span></td></tr>
+        </table>
+        <div style="margin-top:16px;">
+          <div class="ds-section-label">AVL vs Red-Black</div>
+          <table class="ops-table">
+            <tr><th></th><th>AVL</th><th>Red-Black</th></tr>
+            <tr><td>Balance strictness</td><td>Strict (±1 height)</td><td>Relaxed</td></tr>
+            <tr><td>Rotations on insert</td><td>More</td><td>Fewer (max 2)</td></tr>
+            <tr><td>Best for</td><td>Read-heavy</td><td>Write-heavy</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ GRAPH ═══════════════════════════════ -->
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-wrap">
+      <div class="section-tag">// connections &amp; relationships</div>
+      <div class="section-title">Graph</div>
+    </div>
+  </div>
+
+  <div class="ds-card" id="graph">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">◎</div>
+      <div class="ds-header-text">
+        <div class="ds-name">Graph</div>
+        <div class="ds-tagline">// vertices + edges — the universal relationship model</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="ds-complexity-preview">
+          <span class="chip chip-yellow">Storage O(V+E)</span>
+        </div>
+        <div class="expand-arrow">▶</div>
+      </div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">What it is</div>
+        <div class="ds-description">
+          A graph is a set of <strong>vertices (nodes)</strong> connected by <strong>edges</strong>. Trees are a special case of graphs (acyclic, connected). Graphs can be:<br><br>
+          • <strong>Directed</strong> (edges have direction — like Twitter follows) or <strong>Undirected</strong> (like friendships)<br>
+          • <strong>Weighted</strong> (edges have cost/distance — road networks) or <strong>Unweighted</strong><br>
+          • <strong>Cyclic</strong> (contains cycles) or <strong>Acyclic</strong> (DAG — like dependency graphs)<br><br>
+          <strong>Representations:</strong> <strong>Adjacency Matrix</strong> (2D array, O(1) edge check, O(V²) space) or <strong>Adjacency List</strong> (array of lists, O(V+E) space — preferred for sparse graphs).
+        </div>
+        <div class="wow-box">Facebook's social graph has 3 billion vertices. Google Maps is a weighted directed graph. The internet itself is a graph. Every recommendation engine, GPS, and social network is fundamentally a graph problem.</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Representations</div>
+        <table class="ops-table">
+          <tr><th></th><th>Adj. Matrix</th><th>Adj. List</th></tr>
+          <tr><td>Space</td><td><span class="chip chip-red">O(V²)</span></td><td><span class="chip chip-yellow">O(V+E)</span></td></tr>
+          <tr><td>Add edge</td><td><span class="chip chip-green">O(1)</span></td><td><span class="chip chip-green">O(1)</span></td></tr>
+          <tr><td>Remove edge</td><td><span class="chip chip-green">O(1)</span></td><td><span class="chip chip-yellow">O(E)</span></td></tr>
+          <tr><td>Check edge exists</td><td><span class="chip chip-green">O(1)</span></td><td><span class="chip chip-yellow">O(V)</span></td></tr>
+          <tr><td>Get all neighbors</td><td><span class="chip chip-yellow">O(V)</span></td><td><span class="chip chip-green">O(degree)</span></td></tr>
+          <tr><td>Best for</td><td>Dense graphs</td><td>Sparse graphs</td></tr>
+        </table>
+        <div style="margin-top:16px;">
+          <div class="ds-section-label">Real-World Uses</div>
+          <div class="use-grid">
+            <span class="use-tag">Social networks</span><span class="use-tag">GPS / maps</span><span class="use-tag">Web crawling</span><span class="use-tag">Dependency resolution</span><span class="use-tag">Recommendation engines</span><span class="use-tag">Network routing</span><span class="use-tag">Compiler optimizations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ SORTING ═══════════════════════════ -->
+  <div id="sorting">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title-wrap">
+        <div class="section-tag">// ordering elements</div>
+        <div class="section-title">Sorting Algorithms</div>
+      </div>
+    </div>
+
+    <!-- Sorting Visualizer -->
+    <div class="sort-viz">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:14px;">// INTERACTIVE VISUALIZER</div>
+      <div class="sort-controls">
+        <button class="btn" id="shuffleBtn" onclick="shuffleArr()">⟳ Shuffle</button>
+        <button class="btn btn-green" id="sortBtn" onclick="runSort()">▶ Sort</button>
+        <div style="flex:1"></div>
+        <div class="algo-sel" id="algoSel">
+          <button class="algo-btn active" onclick="setAlgo('bubble',this)">Bubble</button>
+          <button class="algo-btn" onclick="setAlgo('selection',this)">Selection</button>
+          <button class="algo-btn" onclick="setAlgo('insertion',this)">Insertion</button>
+          <button class="algo-btn" onclick="setAlgo('merge',this)">Merge</button>
+          <button class="algo-btn" onclick="setAlgo('quick',this)">Quick</button>
+        </div>
+      </div>
+      <div class="bars-wrap" id="barsWrap"></div>
+      <div class="sort-stats">
+        <span>Comparisons: <strong id="cmpCnt">0</strong></span>
+        <span>Swaps: <strong id="swpCnt">0</strong></span>
+        <span>Complexity: <strong id="algoComp">O(n²)</strong></span>
+        <span id="sortStatus" style="color:var(--green)"></span>
+      </div>
+      <div class="algo-desc" id="algoDescBox">
+        <strong>Bubble Sort —</strong> Repeatedly scan the array, swapping adjacent pairs that are out of order. Each full pass "bubbles" the largest unsorted element to its final position. Simple to understand, but makes O(n²) comparisons even when the array is nearly sorted.
+      </div>
+    </div>
+
+    <!-- Sorting Algorithm Detail Cards -->
+    <div class="ds-card">
+      <div class="ds-card-header" onclick="toggle(this)">
+        <div class="ds-icon">①</div>
+        <div class="ds-header-text"><div class="ds-name">Bubble Sort</div><div class="ds-tagline">// compare neighbors, bubble largest to end</div></div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="chip chip-red">O(n²)</span><div class="expand-arrow">▶</div></div>
+      </div>
+      <div class="ds-body ds-body-2col">
+        <div>
+          <div class="ds-section-label">How it works</div>
+          <div class="ds-description">Iterate through the array <strong>n-1 times</strong>. On each pass, compare every adjacent pair and swap if out of order. After pass k, the k largest elements are in their correct final positions. Repeat until no swaps occur.<br><br>
+          The "bubble" name comes from how large values slowly migrate (bubble up) to the end over multiple passes.</div>
+          <div class="wow-box">Bubble sort is almost never used in practice, but it's the canonical teaching example. Donald Knuth called it "not recommended for most cases" in 1973 — yet it's still taught everywhere.</div>
+        </div>
+        <div>
+          <div class="ds-section-label">Complexity</div>
+          <table class="ops-table">
+            <tr><th>Case</th><th>Time</th><th>Space</th></tr>
+            <tr><td>Best (sorted)</td><td><span class="chip chip-yellow">O(n)</span></td><td rowspan="3"><span class="chip chip-green">O(1)</span></td></tr>
+            <tr><td>Average</td><td><span class="chip chip-red">O(n²)</span></td></tr>
+            <tr><td>Worst (reverse)</td><td><span class="chip chip-red">O(n²)</span></td></tr>
+          </table>
+          <div style="margin-top:14px;"><div class="ds-section-label">Key traits</div>
+          <ul class="pro-con-list">
+            <li><span class="pro">+</span> Stable sort (equal elements maintain relative order)</li>
+            <li><span class="pro">+</span> O(n) best case with early exit on sorted input</li>
+            <li><span class="con">−</span> O(n²) in practice — slow for any real data</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-card">
+      <div class="ds-card-header" onclick="toggle(this)">
+        <div class="ds-icon">②</div>
+        <div class="ds-header-text"><div class="ds-name">Merge Sort</div><div class="ds-tagline">// divide and conquer — guaranteed O(n log n)</div></div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="chip chip-orange">O(n log n)</span><div class="expand-arrow">▶</div></div>
+      </div>
+      <div class="ds-body ds-body-2col">
+        <div>
+          <div class="ds-section-label">How it works</div>
+          <div class="ds-description">
+            <strong>Divide:</strong> Recursively split the array in half until each sub-array has 1 element (trivially sorted).<br>
+            <strong>Conquer:</strong> Merge pairs of sorted sub-arrays back together by comparing their front elements and picking the smaller one each time.<br><br>
+            Each merge step is O(n). The split tree has O(log n) levels. Total: O(n log n) — and this is guaranteed for all inputs, no worst-case degradation.
+          </div>
+          <div class="wow-box">Merge sort is the basis for Timsort — the algorithm used in Python's sorted() and Java's Arrays.sort() for objects. Timsort detects naturally occurring sorted runs to skip unnecessary work.</div>
+        </div>
+        <div>
+          <div class="ds-section-label">Complexity</div>
+          <table class="ops-table">
+            <tr><th>Case</th><th>Time</th><th>Space</th></tr>
+            <tr><td>Best</td><td><span class="chip chip-orange">O(n log n)</span></td><td rowspan="3"><span class="chip chip-yellow">O(n)</span></td></tr>
+            <tr><td>Average</td><td><span class="chip chip-orange">O(n log n)</span></td></tr>
+            <tr><td>Worst</td><td><span class="chip chip-orange">O(n log n)</span></td></tr>
+          </table>
+          <div style="margin-top:14px;"><div class="ds-section-label">Key traits</div>
+          <ul class="pro-con-list">
+            <li><span class="pro">+</span> Guaranteed O(n log n) — no bad inputs</li>
+            <li><span class="pro">+</span> Stable sort</li>
+            <li><span class="pro">+</span> Works well on linked lists (no random access needed)</li>
+            <li><span class="con">−</span> Requires O(n) extra space for the merge buffer</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-card">
+      <div class="ds-card-header" onclick="toggle(this)">
+        <div class="ds-icon">③</div>
+        <div class="ds-header-text"><div class="ds-name">Quick Sort</div><div class="ds-tagline">// pivot & partition — fastest in practice</div></div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="chip chip-orange">O(n log n) avg</span><div class="expand-arrow">▶</div></div>
+      </div>
+      <div class="ds-body ds-body-2col">
+        <div>
+          <div class="ds-section-label">How it works</div>
+          <div class="ds-description">
+            Pick a <strong>pivot</strong> element. <strong>Partition</strong> the array so all elements smaller than the pivot go left, all larger go right. Recursively apply to both halves.<br><br>
+            The key insight: after partitioning, the pivot is in its <em>exact final position</em> — it never moves again. A good pivot choice (median-of-three, random) produces balanced partitions and O(n log n) on average. A bad pivot (always min/max) gives O(n²).<br><br>
+            In practice, quicksort often outperforms mergesort due to better cache behavior and in-place partitioning.
+          </div>
+          <div class="wow-box">C's qsort(), C++'s std::sort, and many language runtimes use Introsort — a hybrid of quicksort + heapsort that falls back to heapsort if quicksort's recursion depth exceeds O(log n), guaranteeing O(n log n) worst case.</div>
+        </div>
+        <div>
+          <div class="ds-section-label">Complexity</div>
+          <table class="ops-table">
+            <tr><th>Case</th><th>Time</th><th>Space</th></tr>
+            <tr><td>Best / Average</td><td><span class="chip chip-orange">O(n log n)</span></td><td><span class="chip chip-cyan">O(log n)</span></td></tr>
+            <tr><td>Worst (bad pivot)</td><td><span class="chip chip-red">O(n²)</span></td><td><span class="chip chip-yellow">O(n)</span></td></tr>
+          </table>
+          <div style="margin-top:14px;"><div class="ds-section-label">Key traits</div>
+          <ul class="pro-con-list">
+            <li><span class="pro">+</span> In-place — O(log n) stack space only</li>
+            <li><span class="pro">+</span> Fastest in practice for most real-world inputs</li>
+            <li><span class="con">−</span> Unstable sort</li>
+            <li><span class="con">−</span> O(n²) worst case (mitigated by random/median pivot)</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-card">
+      <div class="ds-card-header" onclick="toggle(this)">
+        <div class="ds-icon">④</div>
+        <div class="ds-header-text"><div class="ds-name">Heap Sort</div><div class="ds-tagline">// sort using heap property — guaranteed O(n log n) in-place</div></div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="chip chip-orange">O(n log n)</span><div class="expand-arrow">▶</div></div>
+      </div>
+      <div class="ds-body ds-body-2col">
+        <div>
+          <div class="ds-section-label">How it works</div>
+          <div class="ds-description">
+            <strong>Phase 1 — Build heap:</strong> Rearrange the input array into a max-heap in O(n) time (not O(n log n) — a surprising result!).<br><br>
+            <strong>Phase 2 — Extract:</strong> Repeatedly swap the root (maximum) with the last element, reduce heap size by 1, and heapify down. Each extraction is O(log n); n extractions = O(n log n).<br><br>
+            The result: O(n log n) guaranteed, O(1) extra space (in-place), no bad cases. But poor cache behavior makes it slower than quicksort in practice.
+          </div>
+        </div>
+        <div>
+          <div class="ds-section-label">Complexity</div>
+          <table class="ops-table">
+            <tr><th>Case</th><th>Time</th><th>Space</th></tr>
+            <tr><td>All cases</td><td><span class="chip chip-orange">O(n log n)</span></td><td><span class="chip chip-green">O(1)</span></td></tr>
+          </table>
+          <div style="margin-top:14px;"><div class="ds-section-label">Key traits</div>
+          <ul class="pro-con-list">
+            <li><span class="pro">+</span> Guaranteed O(n log n) with O(1) space — best of both worlds theoretically</li>
+            <li><span class="con">−</span> Unstable sort</li>
+            <li><span class="con">−</span> Poor cache locality vs quicksort — slower in practice</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sorting comparison table -->
+    <div style="margin-top:8px;">
+      <div class="ds-section-label" style="margin-bottom:12px;">SORTING ALGORITHM COMPARISON</div>
+      <table class="complexity-table">
+        <tr><th style="text-align:left">Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th></tr>
+        <tr><td>Bubble Sort</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--red)">O(n²)</td><td style="color:var(--red)">O(n²)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--green)">Yes</td></tr>
+        <tr><td>Selection Sort</td><td style="color:var(--red)">O(n²)</td><td style="color:var(--red)">O(n²)</td><td style="color:var(--red)">O(n²)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--red)">No</td></tr>
+        <tr><td>Insertion Sort</td><td style="color:var(--green)">O(n)</td><td style="color:var(--red)">O(n²)</td><td style="color:var(--red)">O(n²)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--green)">Yes</td></tr>
+        <tr><td>Merge Sort</td><td style="color:var(--orange)">O(n log n)</td><td style="color:var(--orange)">O(n log n)</td><td style="color:var(--orange)">O(n log n)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--green)">Yes</td></tr>
+        <tr><td>Quick Sort</td><td style="color:var(--orange)">O(n log n)</td><td style="color:var(--orange)">O(n log n)</td><td style="color:var(--red)">O(n²)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--red)">No</td></tr>
+        <tr><td>Heap Sort</td><td style="color:var(--orange)">O(n log n)</td><td style="color:var(--orange)">O(n log n)</td><td style="color:var(--orange)">O(n log n)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--red)">No</td></tr>
+        <tr><td>Counting Sort</td><td style="color:var(--yellow)">O(n+k)</td><td style="color:var(--yellow)">O(n+k)</td><td style="color:var(--yellow)">O(n+k)</td><td style="color:var(--yellow)">O(k)</td><td style="color:var(--green)">Yes</td></tr>
+        <tr><td>Radix Sort</td><td style="color:var(--yellow)">O(nk)</td><td style="color:var(--yellow)">O(nk)</td><td style="color:var(--yellow)">O(nk)</td><td style="color:var(--yellow)">O(n+k)</td><td style="color:var(--green)">Yes</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ SEARCHING ═══════════════════════════ -->
+  <div id="searching">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-title-wrap">
+        <div class="section-tag">// finding elements</div>
+        <div class="section-title">Searching Algorithms</div>
+      </div>
+    </div>
+
+    <div class="ds-card">
+      <div class="ds-card-header" onclick="toggle(this)">
+        <div class="ds-icon">🔍</div>
+        <div class="ds-header-text"><div class="ds-name">Linear vs Binary Search</div><div class="ds-tagline">// O(n) brute force vs O(log n) intelligence</div></div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="chip chip-yellow">Linear O(n)</span><span class="chip chip-cyan">Binary O(log n)</span><div class="expand-arrow">▶</div></div>
+      </div>
+      <div class="ds-body ds-body-2col">
+        <div>
+          <div class="ds-section-label">Linear Search</div>
+          <div class="ds-description">Check each element one by one from start to finish. Works on <strong>any sequence</strong> — sorted or unsorted, arrays or linked lists. Simple but O(n) — must scan all n elements in the worst case. No preprocessing needed.</div>
+
+          <div style="margin-top:20px;"><div class="ds-section-label">Binary Search</div>
+          <div class="ds-description">Requires a <strong>sorted array</strong>. Compare the target against the middle element. If smaller, search the left half; if larger, search the right half. Repeat, halving the search space each time.<br><br>
+          After k steps, you've eliminated 2^k elements. So it takes at most <strong>log₂(n) steps</strong> to find any element. For n=1,000,000,000: at most <strong>30 comparisons</strong>.</div></div>
+          <div class="wow-box">Binary search is deceptively tricky to implement correctly — off-by-one bugs in the mid-point calculation plagued Java's Arrays.binarySearch for 9 years. Always use (lo + hi) >>> 1 instead of (lo + hi) / 2 to avoid integer overflow.</div>
+        </div>
+        <div>
+          <div class="ds-section-label">Comparison</div>
+          <table class="ops-table">
+            <tr><th></th><th>Linear</th><th>Binary</th></tr>
+            <tr><td>Time</td><td><span class="chip chip-yellow">O(n)</span></td><td><span class="chip chip-cyan">O(log n)</span></td></tr>
+            <tr><td>Requires sorted?</td><td style="color:var(--green)">No</td><td style="color:var(--red)">Yes</td></tr>
+            <tr><td>Works on</td><td>Any sequence</td><td>Arrays only</td></tr>
+            <tr><td>n=1,000</td><td>Up to 1000 steps</td><td>Up to 10 steps</td></tr>
+            <tr><td>n=1,000,000</td><td>Up to 1M steps</td><td>Up to 20 steps</td></tr>
+            <tr><td>n=1,000,000,000</td><td>Up to 1B steps</td><td>Up to 30 steps</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ GRAPH ALGORITHMS ═══════════════════════════ -->
+  <div id="bfs-dfs">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div class="section-title-wrap">
+        <div class="section-tag">// exploring graphs &amp; trees</div>
+        <div class="section-title">BFS &amp; DFS</div>
+      </div>
+    </div>
+
+    <div class="ds-card">
+      <div class="ds-card-header" onclick="toggle(this)">
+        <div class="ds-icon">⊕</div>
+        <div class="ds-header-text"><div class="ds-name">BFS vs DFS</div><div class="ds-tagline">// two fundamental ways to explore any graph or tree</div></div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="chip chip-yellow">Both O(V+E)</span><div class="expand-arrow">▶</div></div>
+      </div>
+      <div class="ds-body ds-body-2col">
+        <div>
+          <div class="ds-section-label">Breadth-First Search (BFS)</div>
+          <div class="ds-description">
+            Explore all <strong>neighbors at the current depth</strong> before going deeper. Uses a <strong>Queue</strong> (FIFO). Visits nodes level by level — first all nodes at distance 1, then distance 2, etc.<br><br>
+            BFS <strong>guarantees the shortest path</strong> in an unweighted graph, because it reaches each node via the fewest edges possible. Once a node is first visited, that's the shortest path to it.
+          </div>
+          <div class="ds-section-label" style="margin-top:18px;">Depth-First Search (DFS)</div>
+          <div class="ds-description">
+            Explore as <strong>deep as possible</strong> along one path before backtracking. Uses a <strong>Stack</strong> (or recursion call stack). Dives down one branch completely before trying another.<br><br>
+            DFS is natural for problems involving <strong>paths, cycles, connectivity, and topological ordering</strong>. Easier to implement recursively.
+          </div>
+        </div>
+        <div>
+          <div class="ds-section-label">BFS vs DFS</div>
+          <table class="ops-table">
+            <tr><th></th><th>BFS</th><th>DFS</th></tr>
+            <tr><td>Data structure</td><td>Queue</td><td>Stack / Recursion</td></tr>
+            <tr><td>Shortest path?</td><td style="color:var(--green)">Yes (unweighted)</td><td style="color:var(--red)">No</td></tr>
+            <tr><td>Memory</td><td>O(width)</td><td>O(depth)</td></tr>
+            <tr><td>Time</td><td colspan="2"><span class="chip chip-yellow">O(V+E)</span></td></tr>
+            <tr><td>Best for</td><td>Shortest path, level order</td><td>Cycle detect, topo sort, maze</td></tr>
+          </table>
+          <div style="margin-top:16px;">
+            <div class="ds-section-label">Real-World Uses</div>
+            <div class="use-grid" style="margin-bottom:8px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--cyan);letter-spacing:2px;">BFS:</span></div>
+            <div class="use-grid"><span class="use-tag">GPS shortest route</span><span class="use-tag">Social network degrees</span><span class="use-tag">Web crawling</span></div>
+            <div class="use-grid" style="margin:10px 0 8px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--yellow);letter-spacing:2px;">DFS:</span></div>
+            <div class="use-grid"><span class="use-tag">Maze solving</span><span class="use-tag">Cycle detection</span><span class="use-tag">Topological sort</span><span class="use-tag">Git commit history</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIJKSTRA -->
+  <div class="ds-card" id="dijkstra">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">↗</div>
+      <div class="ds-header-text"><div class="ds-name">Dijkstra's Algorithm</div><div class="ds-tagline">// shortest weighted path from source to all vertices</div></div>
+      <div style="display:flex;gap:8px;align-items:center;"><span class="chip chip-orange">O((V+E) log V)</span><div class="expand-arrow">▶</div></div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">How it works</div>
+        <div class="ds-description">
+          Dijkstra's solves the <strong>single-source shortest path</strong> problem on graphs with non-negative edge weights. The core idea: maintain a <strong>priority queue</strong> of (distance, vertex) pairs. Always process the closest unvisited vertex next (greedy choice).<br><br>
+          <strong>Algorithm:</strong><br>
+          1. Set dist[source] = 0, all others = ∞<br>
+          2. Push source to priority queue<br>
+          3. Pop minimum-distance vertex u<br>
+          4. For each neighbor v: if dist[u] + weight(u,v) &lt; dist[v], update dist[v] and push to queue<br>
+          5. Repeat until queue empty<br><br>
+          The greedy choice is safe because all edge weights are non-negative — once a node is popped, we've found its true shortest path.
+        </div>
+        <div class="wow-box">Google Maps, Waze, and every GPS navigation system uses a variant of Dijkstra's (or A* — Dijkstra's with a heuristic) to find fastest routes. OSPF network routing protocol also uses Dijkstra's to build routing tables.</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Complexity</div>
+        <table class="ops-table">
+          <tr><th>Implementation</th><th>Time</th></tr>
+          <tr><td>With binary heap</td><td><span class="chip chip-orange">O((V+E) log V)</span></td></tr>
+          <tr><td>With Fibonacci heap</td><td><span class="chip chip-orange">O(V log V + E)</span></td></tr>
+          <tr><td>Simple (no heap)</td><td><span class="chip chip-red">O(V²)</span></td></tr>
+        </table>
+        <div style="margin-top:16px;">
+          <div class="ds-section-label">Pros &amp; Cons</div>
+          <ul class="pro-con-list">
+            <li><span class="pro">+</span> Correct and optimal for non-negative weights</li>
+            <li><span class="pro">+</span> Finds shortest path to ALL vertices at once</li>
+            <li><span class="con">−</span> Fails with negative edge weights (use Bellman-Ford)</li>
+            <li><span class="con">−</span> For single target, A* is faster (uses heuristic)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ DYNAMIC PROGRAMMING ═══════════════════════════ -->
+  <div id="dp">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <div class="section-title-wrap">
+        <div class="section-tag">// optimal substructure &amp; overlapping subproblems</div>
+        <div class="section-title">Dynamic Programming</div>
+      </div>
+    </div>
+
+    <!-- Theory card -->
+    <div class="ds-card open">
+      <div class="ds-card-header" onclick="toggle(this)">
+        <div class="ds-icon">⬛</div>
+        <div class="ds-header-text"><div class="ds-name">Dynamic Programming</div><div class="ds-tagline">// remember the past to avoid recomputing it</div></div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="chip chip-cyan">Varies</span><div class="expand-arrow">▶</div></div>
+      </div>
+      <div class="ds-body ds-body-2col">
+        <div>
+          <div class="ds-section-label">Core Idea</div>
+          <div class="ds-description">
+            DP applies when a problem has two properties:<br><br>
+            <strong>1. Optimal substructure</strong> — the optimal solution is built from optimal solutions to smaller subproblems.<br>
+            <strong>2. Overlapping subproblems</strong> — the same subproblems are solved repeatedly in a naive recursive approach.<br><br>
+            Instead of recomputing them exponentially, <strong>store answers</strong> and look them up in O(1).<br><br>
+            <strong>Top-down (Memoization):</strong> Recursive + cache. Natural to write, computes only what's needed.<br>
+            <strong>Bottom-up (Tabulation):</strong> Iterative table filled from base cases up. Faster in practice — no recursion overhead or stack risk.
+          </div>
+          <div class="wow-box">Fibonacci naive: O(2ⁿ) — fib(50) needs 2 trillion operations. With DP: O(n) — just 50. DNA sequence alignment, video codec compression (MPEG), Google Maps routing, autocorrect edit distance — all DP.</div>
+        </div>
+        <div>
+          <div class="ds-section-label">Classic Problems — Speedup</div>
+          <table class="ops-table">
+            <tr><th>Problem</th><th>Naive</th><th>With DP</th></tr>
+            <tr><td>Fibonacci(n)</td><td><span class="chip chip-purple">O(2ⁿ)</span></td><td><span class="chip chip-yellow">O(n)</span></td></tr>
+            <tr><td>Longest Common Subseq.</td><td><span class="chip chip-purple">O(2ⁿ)</span></td><td><span class="chip chip-red">O(n·m)</span></td></tr>
+            <tr><td>0/1 Knapsack</td><td><span class="chip chip-purple">O(2ⁿ)</span></td><td><span class="chip chip-red">O(n·W)</span></td></tr>
+            <tr><td>Coin Change</td><td><span class="chip chip-purple">O(cⁿ)</span></td><td><span class="chip chip-yellow">O(n·coins)</span></td></tr>
+            <tr><td>Edit Distance</td><td><span class="chip chip-purple">O(3ⁿ)</span></td><td><span class="chip chip-red">O(n·m)</span></td></tr>
+            <tr><td>Longest Incr. Subseq.</td><td><span class="chip chip-red">O(n²) naive</span></td><td><span class="chip chip-cyan">O(n log n)</span></td></tr>
+          </table>
+          <div style="margin-top:10px;font-size:13px;font-style:italic;color:var(--muted);">Edit distance → spell checkers &amp; git diff. LCS → DNA sequencing. Knapsack → resource allocation &amp; budgeting.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── INTERACTIVE DP SOLVER ── -->
+    <div style="background:var(--bg2);border:1px solid var(--border);margin-bottom:24px;overflow:hidden;">
+      <div style="padding:20px 26px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--cyan);margin-bottom:4px;">// INTERACTIVE DP SOLVER</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--white);">Pick a Problem. Watch It Solve.</div>
+        </div>
+      </div>
+
+      <!-- Problem selector tabs -->
+      <div style="display:flex;border-bottom:1px solid var(--border);overflow-x:auto;">
+        <button class="dp-tab active" onclick="dpSelectProblem('fib',this)">Fibonacci</button>
+        <button class="dp-tab" onclick="dpSelectProblem('coin',this)">Coin Change</button>
+        <button class="dp-tab" onclick="dpSelectProblem('knapsack',this)">0/1 Knapsack</button>
+        <button class="dp-tab" onclick="dpSelectProblem('lcs',this)">Longest Common Subseq.</button>
+        <button class="dp-tab" onclick="dpSelectProblem('edit',this)">Edit Distance</button>
+      </div>
+
+      <div style="padding:24px 26px;">
+        <!-- Problem description -->
+        <div id="dp-problem-desc" style="background:var(--bg3);border-left:3px solid var(--yellow);padding:14px 18px;margin-bottom:20px;font-size:14px;line-height:1.7;"></div>
+
+        <!-- Inputs -->
+        <div id="dp-inputs" style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px;align-items:flex-end;"></div>
+
+        <!-- Solve button -->
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:24px;flex-wrap:wrap;">
+          <button class="btn btn-green" onclick="dpSolve()">▶ Solve &amp; Visualize</button>
+          <button class="btn" onclick="dpStep()" id="dp-step-btn" style="display:none;">Step →</button>
+          <button class="btn" onclick="dpReset()" id="dp-reset-btn" style="display:none;">↺ Reset</button>
+          <span id="dp-status" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--green);"></span>
+        </div>
+
+        <!-- Result area -->
+        <div id="dp-result-area" style="display:none;">
+          <!-- Answer -->
+          <div id="dp-answer-box" style="background:linear-gradient(135deg,rgba(0,255,136,0.08),rgba(0,212,255,0.05));border:1px solid rgba(0,255,136,0.25);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;color:var(--muted);">ANSWER</div>
+            <div id="dp-answer" style="font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--green);letter-spacing:2px;"></div>
+            <div id="dp-answer-detail" style="font-size:13px;color:var(--muted);font-style:italic;line-height:1.5;"></div>
+          </div>
+
+          <!-- DP Table visualization -->
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:12px;">DP TABLE — FILLED BOTTOM-UP</div>
+          <div id="dp-table-wrap" style="overflow-x:auto;margin-bottom:20px;"></div>
+
+          <!-- Step explanation -->
+          <div id="dp-explanation" style="background:var(--bg3);border-left:3px solid var(--cyan);padding:14px 18px;font-size:14px;line-height:1.7;color:var(--text);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ RECURSION ═══════════════════════════ -->
+  <div class="ds-card" id="recursion">
+    <div class="ds-card-header" onclick="toggle(this)">
+      <div class="ds-icon">∞</div>
+      <div class="ds-header-text"><div class="ds-name">Recursion</div><div class="ds-tagline">// a function that calls itself — with a base case</div></div>
+      <div style="display:flex;gap:8px;align-items:center;"><span class="chip chip-cyan">Varies</span><div class="expand-arrow">▶</div></div>
+    </div>
+    <div class="ds-body ds-body-2col">
+      <div>
+        <div class="ds-section-label">What it is</div>
+        <div class="ds-description">
+          Recursion is when a function solves a problem by calling <strong>itself on a smaller instance</strong> of the same problem. Every recursive solution needs:<br><br>
+          1. <strong>Base case:</strong> The simplest input that can be solved directly (no recursion)<br>
+          2. <strong>Recursive case:</strong> Break the problem into a smaller version + combine results<br><br>
+          Each call creates a new <strong>stack frame</strong>. Too deep → stack overflow. For deeply recursive problems, convert to iterative with an explicit stack, or use <strong>tail recursion</strong> (compiler optimizes away the stack frame).
+        </div>
+        <div class="wow-box">Without recursion, we couldn't naturally express tree traversals, divide-and-conquer algorithms, or most graph algorithms. Every language's parser is recursive (parsing a function call that contains function calls...).</div>
+      </div>
+      <div>
+        <div class="ds-section-label">Recursion Patterns</div>
+        <table class="ops-table">
+          <tr><th>Pattern</th><th>Example</th><th>Complexity</th></tr>
+          <tr><td>Linear recursion</td><td>Factorial, reverse list</td><td><span class="chip chip-yellow">O(n)</span></td></tr>
+          <tr><td>Binary recursion</td><td>Fibonacci (naive)</td><td><span class="chip chip-purple">O(2ⁿ)</span></td></tr>
+          <tr><td>Divide &amp; conquer</td><td>Merge sort, binary search</td><td><span class="chip chip-orange">O(n log n)</span></td></tr>
+          <tr><td>Tree recursion</td><td>Tree traversal</td><td><span class="chip chip-yellow">O(n)</span></td></tr>
+          <tr><td>Backtracking</td><td>N-Queens, Sudoku</td><td><span class="chip chip-red">O(n!)</span> worst</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ COMPLEXITY REF ═══════════════════════════ -->
+  <div id="complexity-ref">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <div class="section-title-wrap">
+        <div class="section-tag">// quick lookup</div>
+        <div class="section-title">Complete Complexity Reference</div>
+      </div>
+    </div>
+
+    <table class="complexity-table">
+      <tr><th style="text-align:left">Data Structure</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th><th>Space</th></tr>
+      <tr><td>Array</td><td style="color:var(--green)">O(1)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>Dynamic Array</td><td style="color:var(--green)">O(1)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--green)">O(1)*</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>Linked List (Singly)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>Linked List (Doubly)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>Stack</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>Queue</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--green)">O(1)</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>Hash Table</td><td>—</td><td style="color:var(--green)">O(1)*</td><td style="color:var(--green)">O(1)*</td><td style="color:var(--green)">O(1)*</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>BST (balanced)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>AVL / Red-Black Tree</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>Heap</td><td>—</td><td style="color:var(--yellow)">O(n)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--cyan)">O(log n)</td><td style="color:var(--yellow)">O(n)</td></tr>
+      <tr><td>Trie</td><td>—</td><td style="color:var(--green)">O(m)</td><td style="color:var(--green)">O(m)</td><td style="color:var(--green)">O(m)</td><td style="color:var(--red)">O(n·m)</td></tr>
+    </table>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);margin-top:-16px;margin-bottom:32px;">* amortized or average case &nbsp;|&nbsp; m = key/string length</div>
+  </div>
+
+</div><!-- end main -->
+
+<script>
+// ── CARD TOGGLE ──
+function toggle(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// ── SORTING VISUALIZER ──
+let arr = [], algo = 'bubble', isSorting = false, cmps = 0, swps = 0;
+const N = 48;
+const algoData = {
+  bubble:    { comp: 'O(n²)', desc: '<strong>Bubble Sort —</strong> Repeatedly scan the array, swapping adjacent pairs that are out of order. Each full pass "bubbles" the largest unsorted element to its correct position at the end.' },
+  selection: { comp: 'O(n²)', desc: '<strong>Selection Sort —</strong> Find the minimum element in the unsorted portion, swap it to the front. Guarantees exactly n-1 swaps but always runs O(n²) comparisons — it never benefits from partially sorted input.' },
+  insertion: { comp: 'O(n²) / O(n) best', desc: '<strong>Insertion Sort —</strong> Build the sorted array one element at a time by inserting each new element into its correct position among already-sorted elements. Excellent on nearly-sorted data (O(n) in best case). How you sort playing cards.' },
+  merge:     { comp: 'O(n log n)', desc: '<strong>Merge Sort —</strong> Recursively divide the array in half, sort each half, then merge the two sorted halves together. Guaranteed O(n log n) for all inputs. The basis of Python\'s Timsort and Java\'s sort for objects.' },
+  quick:     { comp: 'O(n log n) avg', desc: '<strong>Quick Sort —</strong> Pick a pivot, partition elements so smaller go left and larger go right. The pivot is now in its final position. Recursively sort both sides. Fastest in practice due to cache efficiency and low constant factors.' },
+};
+
+function genArr() { arr = Array.from({length:N},()=>Math.floor(Math.random()*90)+8); }
+function renderBars(hi=[],sorted=[],pivot=[]) {
+  const wrap = document.getElementById('barsWrap');
+  const mx = Math.max(...arr);
+  wrap.innerHTML = arr.map((v,i)=>{
+    let cls = 'bar ';
+    if(pivot.includes(i)) cls += 'bar-pivot';
+    else if(hi.includes(i)) cls += 'bar-cmp';
+    else if(sorted.includes(i)) cls += 'bar-sorted';
+    else cls += 'bar-default';
+    return `<div class="${cls}" style="height:${(v/mx)*148}px"></div>`;
+  }).join('');
+}
+function setAlgo(a, el) {
+  if(isSorting) return;
+  algo = a;
+  document.querySelectorAll('.algo-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('algoComp').textContent = algoData[a].comp;
+  document.getElementById('algoDescBox').innerHTML = algoData[a].desc;
+  cmps=0; swps=0;
+  document.getElementById('cmpCnt').textContent=0;
+  document.getElementById('swpCnt').textContent=0;
+  document.getElementById('sortStatus').textContent='';
+  renderBars();
+}
+function shuffleArr() {
+  if(isSorting) return;
+  genArr(); cmps=0; swps=0;
+  document.getElementById('cmpCnt').textContent=0;
+  document.getElementById('swpCnt').textContent=0;
+  document.getElementById('sortStatus').textContent='';
+  renderBars();
+}
+async function runSort() {
+  if(isSorting) return;
+  isSorting=true;
+  document.getElementById('sortBtn').disabled=true;
+  document.getElementById('shuffleBtn').disabled=true;
+  document.getElementById('sortStatus').textContent='running...';
+  cmps=0; swps=0;
+  const D=14;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  if(algo==='bubble') {
+    for(let i=0;i<arr.length-1;i++) {
+      for(let j=0;j<arr.length-i-1;j++) {
+        cmps++; document.getElementById('cmpCnt').textContent=cmps;
+        renderBars([j,j+1]);
+        await sleep(D);
+        if(arr[j]>arr[j+1]){ [arr[j],arr[j+1]]=[arr[j+1],arr[j]]; swps++; document.getElementById('swpCnt').textContent=swps; }
+      }
+    }
+  } else if(algo==='selection') {
+    for(let i=0;i<arr.length-1;i++) {
+      let mi=i;
+      for(let j=i+1;j<arr.length;j++) {
+        cmps++; document.getElementById('cmpCnt').textContent=cmps;
+        renderBars([mi,j]);
+        await sleep(D);
+        if(arr[j]<arr[mi]) mi=j;
+      }
+      if(mi!==i){ [arr[i],arr[mi]]=[arr[mi],arr[i]]; swps++; document.getElementById('swpCnt').textContent=swps; }
+    }
+  } else if(algo==='insertion') {
+    for(let i=1;i<arr.length;i++) {
+      let key=arr[i],j=i-1;
+      while(j>=0&&arr[j]>key) {
+        cmps++; document.getElementById('cmpCnt').textContent=cmps;
+        arr[j+1]=arr[j]; renderBars([j,j+1]); await sleep(D); j--; swps++; document.getElementById('swpCnt').textContent=swps;
+      }
+      arr[j+1]=key;
+    }
+  } else if(algo==='merge') {
+    async function ms(l,r){
+      if(l>=r) return;
+      const m=Math.floor((l+r)/2);
+      await ms(l,m); await ms(m+1,r);
+      const L=arr.slice(l,m+1),R=arr.slice(m+1,r+1);
+      let i=0,j=0,k=l;
+      while(i<L.length&&j<R.length){
+        cmps++; document.getElementById('cmpCnt').textContent=cmps;
+        renderBars([k]); await sleep(D);
+        if(L[i]<=R[j]) arr[k++]=L[i++];
+        else { arr[k++]=R[j++]; swps++; document.getElementById('swpCnt').textContent=swps; }
+      }
+      while(i<L.length){arr[k++]=L[i++];await sleep(D/2);renderBars([k]);}
+      while(j<R.length){arr[k++]=R[j++];await sleep(D/2);renderBars([k]);}
+    }
+    await ms(0,arr.length-1);
+  } else if(algo==='quick') {
+    async function qs(lo,hi){
+      if(lo>=hi) return;
+      const pivot=arr[hi];
+      let i=lo;
+      for(let j=lo;j<hi;j++){
+        cmps++; document.getElementById('cmpCnt').textContent=cmps;
+        renderBars([j,hi],[],[hi]); await sleep(D);
+        if(arr[j]<pivot){ [arr[i],arr[j]]=[arr[j],arr[i]]; swps++; document.getElementById('swpCnt').textContent=swps; i++; }
+      }
+      [arr[i],arr[hi]]=[arr[hi],arr[i]]; swps++; document.getElementById('swpCnt').textContent=swps;
+      await qs(lo,i-1); await qs(i+1,hi);
+    }
+    await qs(0,arr.length-1);
+  }
+  renderBars([],arr.map((_,i)=>i));
+  document.getElementById('sortStatus').textContent='✓ complete';
+  document.getElementById('sortBtn').disabled=false;
+  document.getElementById('shuffleBtn').disabled=false;
+  isSorting=false;
+}
+
+// ══════════════════════════════════════════════
+// ── DYNAMIC PROGRAMMING INTERACTIVE SOLVER ──
+// ══════════════════════════════════════════════
+
+const dpProblems = {
+  fib: {
+    title: 'Fibonacci Number',
+    desc: '<strong>Problem:</strong> Find the nth Fibonacci number, where fib(0)=0, fib(1)=1, fib(n)=fib(n-1)+fib(n-2).<br><strong>DP idea:</strong> Build an array dp[] where dp[i] = fib(i). Each cell only needs the previous two — so we can compute bottom-up in O(n) with O(n) space (or O(1) with just two variables).',
+    inputs: [{id:'fib-n', label:'n (compute fib of)', default:'10', type:'number', min:1, max:25}],
+    solve(vals) {
+      const n = Math.min(parseInt(vals['fib-n'])||10, 25);
+      const dp = Array(n+1).fill(0);
+      dp[0]=0; if(n>0) dp[1]=1;
+      for(let i=2;i<=n;i++) dp[i]=dp[i-1]+dp[i-2];
+      const steps = dp.map((v,i)=>{
+        if(i===0) return {idx:i, val:v, note:`Base case: fib(0) = 0`};
+        if(i===1) return {idx:i, val:v, note:`Base case: fib(1) = 1`};
+        return {idx:i, val:v, note:`fib(${i}) = fib(${i-1}) + fib(${i-2}) = ${dp[i-1]} + ${dp[i-2]} = ${v}`};
+      });
+      return {
+        answer: dp[n],
+        detail: `fib(${n}) = ${dp[n]}`,
+        table1D: dp,
+        headers1D: dp.map((_,i)=>`n=${i}`),
+        steps,
+        complexity: 'Time: O(n) · Space: O(n)',
+        finalExplanation: `The DP table fills left to right. Each cell dp[i] = dp[i-1] + dp[i-2]. No subproblem is ever recomputed — each is solved exactly once. Naive recursion would take O(2ⁿ) = ${Math.pow(2,n).toLocaleString()} operations. DP took ${n} operations.`
+      };
+    }
+  },
+  coin: {
+    title: 'Coin Change — Minimum Coins',
+    desc: '<strong>Problem:</strong> Given coin denominations and a target amount, find the minimum number of coins needed to make that amount. (Unlimited supply of each coin.)<br><strong>DP idea:</strong> dp[i] = min coins to make amount i. For each amount, try every coin: dp[i] = min(dp[i], dp[i-coin]+1). Build up from 0 to target.',
+    inputs: [
+      {id:'coin-amount', label:'Target Amount', default:'11', type:'number', min:1, max:30},
+      {id:'coin-denoms', label:'Coin Denominations (comma separated)', default:'1,2,5', type:'text'},
+    ],
+    solve(vals) {
+      const amount = Math.min(parseInt(vals['coin-amount'])||11, 30);
+      const coins = (vals['coin-denoms']||'1,2,5').split(',').map(s=>parseInt(s.trim())).filter(c=>c>0&&c<=amount);
+      const INF = 999999;
+      const dp = Array(amount+1).fill(INF);
+      const from = Array(amount+1).fill(-1);
+      dp[0]=0;
+      for(let i=1;i<=amount;i++) {
+        for(const c of coins) {
+          if(c<=i && dp[i-c]+1 < dp[i]) { dp[i]=dp[i-c]+1; from[i]=c; }
+        }
+      }
+      // trace back chosen coins
+      let chosen=[], cur=amount;
+      while(cur>0 && from[cur]!==-1){ chosen.push(from[cur]); cur-=from[cur]; }
+      const steps = dp.map((v,i)=>{
+        if(i===0) return {idx:i, val:0, note:'Base: 0 coins to make amount 0'};
+        if(v===INF) return {idx:i, val:'∞', note:`Amount ${i} is impossible with given coins`};
+        return {idx:i, val:v, note:`dp[${i}] = dp[${i-from[i]}] + 1 (used coin ${from[i]}) = ${dp[i-from[i]]}+1 = ${v}`};
+      });
+      return {
+        answer: dp[amount]===INF ? 'Impossible' : dp[amount],
+        detail: dp[amount]===INF ? `Cannot make ${amount} with coins [${coins}]` : `Coins used: [${chosen.sort((a,b)=>b-a).join(', ')}]`,
+        table1D: dp.map(v=>v===INF?'∞':v),
+        headers1D: dp.map((_,i)=>`$${i}`),
+        steps,
+        complexity: 'Time: O(amount × coins) · Space: O(amount)',
+        finalExplanation: `For each amount from 1 to ${amount}, we try every coin. If dp[amount - coin] is reachable, dp[amount] = min(dp[amount], dp[amount-coin]+1). The answer dp[${amount}] = ${dp[amount]===INF?'impossible':dp[amount]}.`
+      };
+    }
+  },
+  knapsack: {
+    title: '0/1 Knapsack Problem',
+    desc: '<strong>Problem:</strong> Given items with weights and values, and a knapsack capacity W, find the maximum value you can carry. Each item can be taken at most once (0/1 — either take it or leave it).<br><strong>DP idea:</strong> 2D table dp[i][w] = max value using first i items with capacity w. For each item: either skip it (dp[i-1][w]) or take it (dp[i-1][w-weight]+value) — pick the max.',
+    inputs: [
+      {id:'ks-capacity', label:'Knapsack Capacity', default:'10', type:'number', min:1, max:15},
+      {id:'ks-weights', label:'Item Weights (comma separated)', default:'2,3,4,5', type:'text'},
+      {id:'ks-values', label:'Item Values (comma separated)', default:'3,4,5,6', type:'text'},
+    ],
+    solve(vals) {
+      const W = Math.min(parseInt(vals['ks-capacity'])||10, 15);
+      const weights = (vals['ks-weights']||'2,3,4,5').split(',').map(s=>parseInt(s.trim())).filter(Boolean).slice(0,6);
+      const values  = (vals['ks-values'] ||'3,4,5,6').split(',').map(s=>parseInt(s.trim())).filter(Boolean).slice(0,6);
+      const n = Math.min(weights.length, values.length);
+      // 2D DP
+      const dp = Array.from({length:n+1},()=>Array(W+1).fill(0));
+      for(let i=1;i<=n;i++) {
+        for(let w=0;w<=W;w++) {
+          dp[i][w] = dp[i-1][w];
+          if(weights[i-1]<=w) dp[i][w] = Math.max(dp[i][w], dp[i-1][w-weights[i-1]]+values[i-1]);
+        }
+      }
+      // traceback
+      let taken=[], wi=W, ii=n;
+      while(ii>0&&wi>0){
+        if(dp[ii][wi]!==dp[ii-1][wi]){ taken.push(ii); wi-=weights[ii-1]; }
+        ii--;
+      }
+      const steps2D = [];
+      for(let i=0;i<=n;i++) for(let w=0;w<=W;w++) {
+        if(i===0||w===0) { steps2D.push({r:i,c:w,val:0,note:`Base case: ${i===0?'no items':'capacity 0'} → value 0`}); continue; }
+        if(weights[i-1]>w) steps2D.push({r:i,c:w,val:dp[i][w],note:`Item ${i} (w=${weights[i-1]}) too heavy for cap ${w} → skip → ${dp[i][w]}`});
+        else steps2D.push({r:i,c:w,val:dp[i][w],note:`Item ${i}: skip→${dp[i-1][w]}, take→${dp[i-1][w-weights[i-1]]}+${values[i-1]}=${dp[i-1][w-weights[i-1]]+values[i-1]}. Max=${dp[i][w]}`});
+      }
+      return {
+        answer: dp[n][W],
+        detail: `Items taken: [${taken.reverse().map(i=>`item${i}(w=${weights[i-1]},v=${values[i-1]})`).join(', ')}]`,
+        table2D: dp,
+        rowHeaders: ['(none)',...weights.map((w,i)=>`Item${i+1} w=${w} v=${values[i]}`)],
+        colHeaders: Array.from({length:W+1},(_,i)=>`W=${i}`),
+        steps2D,
+        complexity: `Time: O(n×W) = O(${n}×${W}) = O(${n*W}) · Space: O(n×W)`,
+        finalExplanation: `The 2D table has rows for each item and columns for each capacity. Each cell answers: "What's the best value using items 1..i with capacity w?" The answer is dp[${n}][${W}] = ${dp[n][W]}.`
+      };
+    }
+  },
+  lcs: {
+    title: 'Longest Common Subsequence',
+    desc: '<strong>Problem:</strong> Given two strings, find the length of their longest common subsequence (characters don\'t need to be contiguous, just in order).<br><strong>DP idea:</strong> dp[i][j] = LCS length of first i chars of string A and first j chars of string B. If chars match: dp[i][j]=dp[i-1][j-1]+1. Else: dp[i][j]=max(dp[i-1][j], dp[i][j-1]).',
+    inputs: [
+      {id:'lcs-a', label:'String A', default:'ABCBDAB', type:'text'},
+      {id:'lcs-b', label:'String B', default:'BDCAB', type:'text'},
+    ],
+    solve(vals) {
+      const A = (vals['lcs-a']||'ABCBDAB').toUpperCase().slice(0,8);
+      const B = (vals['lcs-b']||'BDCAB').toUpperCase().slice(0,8);
+      const m=A.length, n=B.length;
+      const dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
+      for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) {
+        if(A[i-1]===B[j-1]) dp[i][j]=dp[i-1][j-1]+1;
+        else dp[i][j]=Math.max(dp[i-1][j],dp[i][j-1]);
+      }
+      // traceback LCS string
+      let lcs='',i=m,j=n;
+      while(i>0&&j>0){
+        if(A[i-1]===B[j-1]){lcs=A[i-1]+lcs;i--;j--;}
+        else if(dp[i-1][j]>dp[i][j-1]) i--;
+        else j--;
+      }
+      const steps2D=[];
+      for(let r=0;r<=m;r++) for(let c=0;c<=n;c++){
+        if(r===0||c===0){steps2D.push({r,c,val:0,note:'Base: empty string has LCS length 0'});continue;}
+        if(A[r-1]===B[c-1]) steps2D.push({r,c,val:dp[r][c],note:`A[${r-1}]='${A[r-1]}' matches B[${c-1}]='${B[c-1]}' → dp[${r-1}][${c-1}]+1 = ${dp[r][c]}`});
+        else steps2D.push({r,c,val:dp[r][c],note:`'${A[r-1]}'≠'${B[c-1]}' → max(dp[${r-1}][${c}]=${dp[r-1][c]}, dp[${r}][${c-1}]=${dp[r][c-1]}) = ${dp[r][c]}`});
+      }
+      return {
+        answer: dp[m][n],
+        detail: `LCS = "${lcs}"`,
+        table2D: dp,
+        rowHeaders: ['""',...A.split('').map((c,i)=>`[${i}]${c}`)],
+        colHeaders: ['""',...B.split('').map((c,i)=>`[${i}]${c}`)],
+        steps2D,
+        complexity: `Time: O(m×n) = O(${m}×${n}) · Space: O(m×n)`,
+        finalExplanation: `The LCS of "${A}" and "${B}" is "${lcs}" (length ${dp[m][n]}). The DP table encodes all subproblem answers. Diagonal moves happen when characters match; we take max of up/left when they don't.`
+      };
+    }
+  },
+  edit: {
+    title: 'Edit Distance (Levenshtein)',
+    desc: '<strong>Problem:</strong> Find the minimum number of single-character edits (insert, delete, or substitute) needed to transform string A into string B.<br><strong>DP idea:</strong> dp[i][j] = edit distance between first i chars of A and first j chars of B. If chars match: dp[i][j]=dp[i-1][j-1]. Else: dp[i][j]=1+min(replace, delete, insert).',
+    inputs: [
+      {id:'ed-a', label:'Source String', default:'kitten', type:'text'},
+      {id:'ed-b', label:'Target String', default:'sitting', type:'text'},
+    ],
+    solve(vals) {
+      const A=(vals['ed-a']||'kitten').toLowerCase().slice(0,8);
+      const B=(vals['ed-b']||'sitting').toLowerCase().slice(0,8);
+      const m=A.length,n=B.length;
+      const dp=Array.from({length:m+1},(_,i)=>Array.from({length:n+1},(_,j)=>i===0?j:j===0?i:0));
+      for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+        if(A[i-1]===B[j-1]) dp[i][j]=dp[i-1][j-1];
+        else dp[i][j]=1+Math.min(dp[i-1][j-1],dp[i-1][j],dp[i][j-1]);
+      }
+      const steps2D=[];
+      for(let r=0;r<=m;r++) for(let c=0;c<=n;c++){
+        if(r===0){steps2D.push({r,c,val:dp[r][c],note:`Base: insert ${c} chars to reach "${B.slice(0,c)}"`});continue;}
+        if(c===0){steps2D.push({r,c,val:dp[r][c],note:`Base: delete ${r} chars from "${A.slice(0,r)}"`});continue;}
+        if(A[r-1]===B[c-1]) steps2D.push({r,c,val:dp[r][c],note:`'${A[r-1]}'='${B[c-1]}' match → no edit, carry dp[${r-1}][${c-1}]=${dp[r][c]}`});
+        else steps2D.push({r,c,val:dp[r][c],note:`'${A[r-1]}'≠'${B[c-1]}' → 1+min(replace=${dp[r-1][c-1]},delete=${dp[r-1][c]},insert=${dp[r][c-1]})=${dp[r][c]}`});
+      }
+      return {
+        answer: dp[m][n],
+        detail: `${dp[m][n]} edit${dp[m][n]!==1?'s':''} to transform "${A}" → "${B}"`,
+        table2D: dp,
+        rowHeaders: ['""',...A.split('').map((c,i)=>`[${i}]${c}`)],
+        colHeaders: ['""',...B.split('').map((c,i)=>`[${i}]${c}`)],
+        steps2D,
+        complexity: `Time: O(m×n) = O(${m}×${n}) · Space: O(m×n)`,
+        finalExplanation: `Edit distance "${A}"→"${B}" = ${dp[m][n]}. This is the same algorithm used by git diff, spell checkers, and DNA sequence alignment. Each cell represents the cheapest way to transform a prefix of A into a prefix of B.`
+      };
+    }
+  }
+};
+
+let dpCurrent = 'fib';
+let dpResult = null;
+let dpStepIdx = 0;
+let dpSteps = [];
+
+function dpSelectProblem(id, el) {
+  dpCurrent = id;
+  document.querySelectorAll('.dp-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  dpReset();
+  const prob = dpProblems[id];
+  document.getElementById('dp-problem-desc').innerHTML = `<strong style="color:var(--yellow)">${prob.title}</strong><br><br>${prob.desc}`;
+  // render inputs
+  const inpArea = document.getElementById('dp-inputs');
+  inpArea.innerHTML = prob.inputs.map(inp=>`
+    <div class="dp-input-group">
+      <label>${inp.label}</label>
+      <input id="${inp.id}" type="${inp.type||'text'}" value="${inp.default}" ${inp.min?`min="${inp.min}"`:''}  ${inp.max?`max="${inp.max}"`:''}/>
+    </div>
+  `).join('');
+}
+
+function dpSolve() {
+  const prob = dpProblems[dpCurrent];
+  const vals = {};
+  prob.inputs.forEach(inp=>{ vals[inp.id] = document.getElementById(inp.id)?.value || inp.default; });
+  dpResult = prob.solve(vals);
+  dpStepIdx = 0;
+  // Prepare steps
+  dpSteps = dpResult.steps || dpResult.steps2D || [];
+
+  // Show answer
+  document.getElementById('dp-result-area').style.display='block';
+  document.getElementById('dp-answer').textContent = dpResult.answer;
+  document.getElementById('dp-answer-detail').innerHTML = `${dpResult.detail}<br><span style="color:var(--cyan)">${dpResult.complexity}</span>`;
+  document.getElementById('dp-step-btn').style.display='inline-block';
+  document.getElementById('dp-reset-btn').style.display='inline-block';
+  document.getElementById('dp-status').textContent = '';
+
+  // Render full table immediately (then highlight on step)
+  if(dpResult.table1D) render1DTable(dpResult.table1D, dpResult.headers1D, -1);
+  if(dpResult.table2D) render2DTable(dpResult.table2D, dpResult.rowHeaders, dpResult.colHeaders, -1, -1);
+
+  document.getElementById('dp-explanation').innerHTML = `<span style="color:var(--cyan)">Click <strong>Step →</strong> to walk through each cell being filled, or read the summary below:</span><br><br>${dpResult.finalExplanation}`;
+}
+
+function dpStep() {
+  if(!dpResult || dpStepIdx >= dpSteps.length) {
+    document.getElementById('dp-status').textContent = '✓ complete';
+    return;
+  }
+  const step = dpSteps[dpStepIdx];
+  document.getElementById('dp-status').textContent = `step ${dpStepIdx+1} / ${dpSteps.length}`;
+  if(dpResult.table1D) render1DTable(dpResult.table1D, dpResult.headers1D, dpStepIdx);
+  if(dpResult.table2D) render2DTable(dpResult.table2D, dpResult.rowHeaders, dpResult.colHeaders, step.r, step.c);
+  document.getElementById('dp-explanation').innerHTML = `<span style="color:var(--yellow)">Step ${dpStepIdx+1}:</span> ${step.note}`;
+  dpStepIdx++;
+}
+
+function dpReset() {
+  dpResult=null; dpStepIdx=0; dpSteps=[];
+  document.getElementById('dp-result-area').style.display='none';
+  document.getElementById('dp-step-btn').style.display='none';
+  document.getElementById('dp-reset-btn').style.display='none';
+  document.getElementById('dp-status').textContent='';
+}
+
+function render1DTable(dp, headers, activeIdx) {
+  const wrap = document.getElementById('dp-table-wrap');
+  let html = '<table class="dp-table"><tr>';
+  headers.forEach((h,i)=>{ html+=`<td><div class="dp-cell header">${h}</div></td>`; });
+  html+='</tr><tr>';
+  dp.forEach((v,i)=>{
+    const cls = i===activeIdx ? 'dp-cell active' : i<activeIdx ? 'dp-cell filled' : 'dp-cell';
+    html+=`<td><div class="${cls}">${v}</div></td>`;
+  });
+  html+='</tr></table>';
+  wrap.innerHTML=html;
+}
+
+function render2DTable(dp, rowH, colH, activeR, activeC) {
+  const wrap = document.getElementById('dp-table-wrap');
+  let html='<table class="dp-table"><tr><td><div class="dp-cell header" style="min-width:80px"></div></td>';
+  colH.forEach(h=>{ html+=`<td><div class="dp-cell header">${h}</div></td>`; });
+  html+='</tr>';
+  dp.forEach((row,r)=>{
+    html+=`<tr><td><div class="dp-cell header" style="min-width:80px;font-size:10px">${rowH[r]||r}</div></td>`;
+    row.forEach((v,c)=>{
+      let cls='dp-cell';
+      if(r===activeR&&c===activeC) cls='dp-cell active';
+      else if(r<activeR||(r===activeR&&c<activeC)) cls='dp-cell filled';
+      html+=`<td><div class="${cls}">${v}</div></td>`;
+    });
+    html+='</tr>';
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+}
+
+// Init DP solver
+dpSelectProblem('fib', document.querySelector('.dp-tab'));
+
+// ── ACTIVE NAV HIGHLIGHT ──
+window.addEventListener('scroll',()=>{
+  const sections = document.querySelectorAll('[id]');
+  let current='';
+  sections.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-120) current=s.id;
+  });
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.classList.remove('active');
+    if(n.getAttribute('href')==='#'+current) n.classList.add('active');
+  });
+});
+
+// INIT
+genArr(); renderBars();
+</script>
+</body>
+</html>
